@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<!-- Created by 11hopem (11 Hopem Software Ltd. Şti.) -->
+<!-- Copyright (c) 2026 11hopem. All rights reserved. -->
+<!-- Licensed under 11 Hopem Software Proprietary License. -->
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dijital Takı Sandığı &amp; İnteraktif Davetiye Platformu 💍✨</title>
+  <meta name="description" content="Yeni nesil online takı merasimi, kişiye özel interaktif düğün davetiyesi tasarımı ve LCV (katılım bildirimi) yönetim platformu. Altın tak, davet et, anında LCV topla!">
+  <meta name="keywords" content="online takı takma, dijital takı sandığı, altın tak, çeyrek altın tak, düğün davetiyesi, dijital davetiye, lcv katılım, kişiye özel davetiye, 11hopem">
+  <meta name="author" content="11hopem Software Ltd. Şti.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://dijital-taki-davetiye.vercel.app/">
+
+  <!-- Favicon Standard: Browser Tab Logo & Fallbacks (Rule 16) -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="alternate icon" href="assets/logo.svg">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dijital Takı &amp; Davetiye">
+  <meta property="og:title" content="Dijital Takı Sandığı &amp; İnteraktif Davetiye Platformu 💍">
+  <meta property="og:description" content="Online altın tak, kişiye özel interaktif davetiye tasarla ve LCV katılımını tek tıkla yönet!">
+  <meta property="og:url" content="https://dijital-taki-davetiye.vercel.app/">
+  <meta property="og:image" content="https://dijital-taki-davetiye.vercel.app/assets/logo.svg">
+  <meta property="og:locale" content="tr_TR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dijital Takı Sandığı &amp; İnteraktif Davetiye Platformu 💍">
+  <meta name="twitter:description" content="Online altın tak, kişiye özel interaktif davetiye tasarla ve LCV katılımını tek tıkla yönet!">
+  <meta name="twitter:image" content="https://dijital-taki-davetiye.vercel.app/assets/logo.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Schema.org Structured Data (JSON-LD: Rule 16) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Dijital Takı Sandığı & İnteraktif Davetiye Platformu",
+        "url": "https://dijital-taki-davetiye.vercel.app",
+        "applicationCategory": "EventApplication",
+        "description": "Düğün ve etkinlikler için online altın takma merasimi, kişiye özel davetiye ve LCV katılım sistemi.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "11 Hopem Software Ltd. Şti.",
+          "url": "https://11hopem.com"
+        }
+      },
+      {
+        "@type": "Event",
+        "name": "Elif & Kerem Düğün Merasimi ve Takı Töreni",
+        "startDate": "2026-10-24T19:00:00+03:00",
+        "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "location": {
+          "@type": "Place",
+          "name": "Grand Pera Balo Salonu",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "İstiklal Caddesi No: 142",
+            "addressLocality": "Beyoğlu",
+            "addressRegion": "İstanbul",
+            "addressCountry": "TR"
+          }
+        },
+        "organizer": {
+          "@type": "Person",
+          "name": "Elif & Kerem"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Floating Sparkles / Gold Dust Canvas -->
+  <canvas id="goldCanvas"></canvas>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand">
+        <img src="assets/logo.svg" alt="Takı &amp; Davetiye Logo" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-title">Takı Sandığı</span>
+          <span class="brand-sub">&amp; Davetiye Stüdyosu</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="#invitation" class="nav-link">Davetiye</a></li>
+        <li><a href="#taki-section" class="nav-link">Takı Merasimi</a></li>
+        <li><a href="#rsvp-section" class="nav-link">LCV Bildir</a></li>
+        <li><a href="#share-section" class="nav-link">Özel Link Üret</a></li>
+        <li><a href="#designer-section" class="nav-link btn-designer">Davetiye Tasarla 🎨</a></li>
+      </ul>
+
+      <div class="nav-toggle" id="mobileNavToggle" aria-label="Menü">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Guest Personalized Welcome Banner (Dynamic) -->
+  <div id="guestBanner" class="guest-welcome-banner hidden">
+    <div class="container banner-inner">
+      <span class="banner-icon">💌</span>
+      <p class="banner-text">
+        Sayın <strong id="guestBannerName">Değerli Misafirimiz</strong>, Düğün Merasimimize Sevgiyle Davetlisiniz!
+      </p>
+      <a href="#invitation" class="banner-cta">Davetiyeyi Aç ↓</a>
+    </div>
+  </div>
+
+  <!-- Hero & Interactive Wax-Seal Envelope Section -->
+  <header id="hero" class="hero-section">
+    <div class="container hero-layout">
+      
+      <div class="hero-intro">
+        <div class="royal-badge">
+          <span>✨</span> Online Takı &amp; İnteraktif Davetiye
+        </div>
+        <h1 class="hero-headline">
+          Geleneksel Merasim, <br>
+          <span class="gold-gradient-text">Yeni Nesil Dijital Zarafet.</span>
+        </h1>
+        <p class="hero-subtext">
+          Fiziksel mesafeler sevginize engel olmasın. Dilediğiniz yerden gramdan burma bileziğe altın takın, interaktif davetiyenizi tasarlayın ve misafirlerinizin LCV katılım durumunu anlık takip edin.
+        </p>
+        <div class="hero-actions">
+          <a href="#taki-section" class="btn-gold-glow">
+            <span>🪙 Şimdi Takı Tak</span>
+          </a>
+          <a href="#designer-section" class="btn-glass">
+            <span>🎨 Kendi Davetiyeni Tasarla</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Envelope Display -->
+      <div class="envelope-showcase">
+        <div class="envelope-wrapper" id="envelopeWrapper">
+          
+          <!-- Outer Envelope Body -->
+          <div class="envelope-card" id="envelopeCard">
+            <!-- Wax Seal Button -->
+            <div class="wax-seal" id="waxSealBtn" title="Mührü Açmak İçin Tıkla">
+              <span class="seal-inner">💍</span>
+              <span class="seal-pulse"></span>
+            </div>
+            <div class="envelope-flap" id="envelopeFlap"></div>
+            <div class="envelope-front">
+              <span class="envelope-hint">Mührü Açmak İçin Dokunun</span>
+            </div>
+
+            <!-- Letter / Invitation Preview Inside -->
+            <div class="invitation-letter" id="invitationLetter">
+              <div class="letter-border">
+                <span class="letter-top-ornament">✦ 💍 ✦</span>
+                <span class="letter-header-tag" id="previewEventType">Düğün Merasimi</span>
+                <h2 class="letter-couple" id="previewCoupleNames">
+                  <span id="previewBride">Elif</span>
+                  <span class="cursive-amp">&amp;</span>
+                  <span id="previewGroom">Kerem</span>
+                </h2>
+                <p class="letter-msg" id="previewInviteMsg">
+                  Hayatımızın en özel gününde, birbirimize "Evet" derken siz değerli dostlarımızı aramızda görmekten büyük onur ve mutluluk duyarız.
+                </p>
+                <div class="letter-details">
+                  <div class="detail-block">
+                    <span class="detail-label">TARİH &amp; SAAT</span>
+                    <strong class="detail-val" id="previewDateTime">24 Ekim 2026 • 19:00</strong>
+                  </div>
+                  <div class="detail-block">
+                    <span class="detail-label">MEKAN &amp; SALON</span>
+                    <strong class="detail-val" id="previewVenue">Grand Pera Balo Salonu</strong>
+                    <span class="detail-sub" id="previewCity">Beyoğlu, İstanbul</span>
+                  </div>
+                </div>
+                <div class="letter-actions">
+                  <a href="#rsvp-section" class="btn-letter-rsvp">LCV Yanıtla</a>
+                  <a href="#taki-section" class="btn-letter-taki">Takı Gönder 🪙</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Live Countdown Timer -->
+  <section class="countdown-strip">
+    <div class="container countdown-container">
+      <span class="countdown-title">Düğün Merasimine Kalan Süre:</span>
+      <div class="timer-boxes" id="weddingTimer">
+        <div class="timer-box"><span id="timerDays">00</span><small>Gün</small></div>
+        <div class="timer-colon">:</div>
+        <div class="timer-box"><span id="timerHours">00</span><small>Saat</small></div>
+        <div class="timer-colon">:</div>
+        <div class="timer-box"><span id="timerMinutes">00</span><small>Dakika</small></div>
+        <div class="timer-colon">:</div>
+        <div class="timer-box"><span id="timerSeconds">00</span><small>Saniye</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Online Takı Merasimi (Gold Vault & Gifting) -->
+  <section id="taki-section" class="section taki-section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="gold-subtitle">Geleneksel &amp; Güvenli</span>
+        <h2 class="section-heading">Online Takı Merasimi</h2>
+        <p class="section-lead">
+          Düğüne katılamasanız bile çifte dilediğiniz altını gönderebilir, özel tebrik mesajınızı iletebilirsiniz. Takınız güvenle çifte aktarılır.
+        </p>
+      </div>
+
+      <!-- Live Vault Stats Ribbon -->
+      <div class="vault-stats-grid">
+        <div class="stat-card glass-panel">
+          <span class="stat-icon">🪙</span>
+          <div class="stat-meta">
+            <span class="stat-val" id="statsTotalGold">23.75 gr</span>
+            <span class="stat-label">Toplam Takılan Altın</span>
+          </div>
+        </div>
+        <div class="stat-card glass-panel">
+          <span class="stat-icon">💳</span>
+          <div class="stat-meta">
+            <span class="stat-val" id="statsTotalCash">73.250 ₺</span>
+            <span class="stat-label">Takı Sandığı Toplamı</span>
+          </div>
+        </div>
+        <div class="stat-card glass-panel">
+          <span class="stat-icon">🎁</span>
+          <div class="stat-meta">
+            <span class="stat-val" id="statsGiftCount">3 Hediye</span>
+            <span class="stat-label">Takı Takan Misafir</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gold Catalog Cards -->
+      <div class="taki-catalog-grid" id="takiCatalogGrid">
+        <!-- Rendered dynamically by main.js -->
+      </div>
+
+      <!-- Custom IBAN & Account Box -->
+      <div class="iban-card glass-panel">
+        <div class="iban-header">
+          <span class="iban-badge">FAST / EFT / HAVALE</span>
+          <h3>Çiftin Resmi Düğün Takı Hesabı</h3>
+        </div>
+        <div class="iban-content">
+          <div class="iban-box">
+            <span class="iban-text" id="eventIbanText">TR92 0006 2000 0001 2345 6789 01</span>
+            <button class="btn-copy-iban" id="copyIbanBtn" title="IBAN Kopyala">
+              <span>📋 Kopyala</span>
+            </button>
+          </div>
+          <p class="iban-meta">
+            Alıcı: <strong id="ibanHolderText">Elif &amp; Kerem Evlilik Hesabı</strong> • Banka: <span id="ibanBankText">Garanti BBVA</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Live Taki Stream (Recent gifts & blessings) -->
+      <div class="recent-gifts-wrap">
+        <h3 class="recent-gifts-title">💝 Takı Takanlar &amp; Tebrik Mesajları</h3>
+        <div class="gifts-stream" id="giftsStream">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LCV (RSVP) Katılım Takip Sistemi -->
+  <section id="rsvp-section" class="section rsvp-section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="gold-subtitle">Katılım Durumu Bildirimi</span>
+        <h2 class="section-heading">LCV (RSVP) Katılım Formu</h2>
+        <p class="section-lead">
+          Masa düzeni ve ikram hazırlıklarının kusursuz olabilmesi için lütfen katılım durumunuzu bildiriniz.
+        </p>
+      </div>
+
+      <div class="rsvp-layout">
+        <!-- RSVP Form -->
+        <div class="rsvp-form-card glass-panel">
+          <form id="rsvpForm">
+            <div class="form-group">
+              <label for="rsvpName">Adınız ve Soyadınız / Aile Adı *</label>
+              <input type="text" id="rsvpName" required placeholder="Örn: Ayşe &amp; Mehmet Yılmaz" class="form-input">
+            </div>
+
+            <div class="form-group">
+              <label>Düğünümüze Katılacak mısınız? *</label>
+              <div class="attendance-options">
+                <label class="radio-card">
+                  <input type="radio" name="rsvpStatus" value="attending" checked>
+                  <span class="radio-content">
+                    <span class="radio-emoji">🥳</span>
+                    <strong>Evet, Katılıyorum</strong>
+                    <small>Bu mutlu günü kaçırmam!</small>
+                  </span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="rsvpStatus" value="declined">
+                  <span class="radio-content">
+                    <span class="radio-emoji">💌</span>
+                    <strong>Maalesef Katılamıyorum</strong>
+                    <small>Kalbim sizinle olacak</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div id="attendingDetailsGroup" class="attending-details">
+              <div class="form-row">
+                <div class="form-group col-half">
+                  <label for="rsvpGuests">Yetişkin Kişi Sayısı</label>
+                  <select id="rsvpGuests" class="form-select">
+                    <option value="1">1 Kişi (Yalnızca Ben)</option>
+                    <option value="2" selected>2 Kişi (Eşimle / Birlikte)</option>
+                    <option value="3">3 Kişi (Ailece)</option>
+                    <option value="4">4 Kişi (Ailece)</option>
+                    <option value="5">5+ Kişi</option>
+                  </select>
+                </div>
+                <div class="form-group col-half">
+                  <label for="rsvpChildren">Çocuk Sayısı</label>
+                  <select id="rsvpChildren" class="form-select">
+                    <option value="0" selected>0 (Çocuksuz)</option>
+                    <option value="1">1 Çocuk</option>
+                    <option value="2">2 Çocuk</option>
+                    <option value="3">3+ Çocuk</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="rsvpDietary">Menü Tercihi</label>
+                <select id="rsvpDietary" class="form-select">
+                  <option value="standard" selected>Standart Düğün Menüsü (Kırmızı Et / Tavuk)</option>
+                  <option value="vegetarian">Vejetaryen Menü</option>
+                  <option value="vegan">Vegan Menü</option>
+                  <option value="gluten-free">Glütensiz Menü</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="rsvpNote">Çifte Özel Tebrik Mesajınız / Notunuz</label>
+              <textarea id="rsvpNote" rows="3" placeholder="Mutluluk dilekleriniz veya özel bir not..." class="form-input"></textarea>
+            </div>
+
+            <button type="submit" class="btn-gold-glow btn-full">
+              <span>✉️ LCV Yanıtımı Kaydet</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- RSVP Live Stats & Attendee Summary -->
+        <div class="rsvp-stats-card glass-panel">
+          <h3 class="summary-title">📊 Anlık LCV Katılım Tablosu</h3>
+          <div class="rsvp-summary-stats">
+            <div class="summary-stat-box stat-attending">
+              <span class="box-number" id="rsvpAttendingCount">2</span>
+              <span class="box-label">Gelen Davetli</span>
+            </div>
+            <div class="summary-stat-box stat-declined">
+              <span class="box-number" id="rsvpDeclinedCount">1</span>
+              <span class="box-label">Gelmeyen</span>
+            </div>
+            <div class="summary-stat-box stat-total-guests">
+              <span class="box-number" id="rsvpTotalGuests">4</span>
+              <span class="box-label">Toplam Kişi</span>
+            </div>
+          </div>
+
+          <div class="attendee-list-wrap">
+            <h4>Son Katılım Bildirimleri</h4>
+            <ul class="attendee-list" id="attendeeList">
+              <!-- Rendered dynamically -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kişiye Özel Davetiye Linki & WhatsApp Paylaşımı -->
+  <section id="share-section" class="section share-section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="gold-subtitle">Misafire Özel Gönderim</span>
+        <h2 class="section-heading">Kişiye Özel Davetiye &amp; WhatsApp Bağlantısı</h2>
+        <p class="section-lead">
+          Misafirinizin adını yazın; ona özel isimli davetiye bağlantısını ve tek tıkla WhatsApp davet mesajını saniyeler içinde üretin.
+        </p>
+      </div>
+
+      <div class="share-box glass-panel">
+        <div class="share-input-row">
+          <div class="form-group flex-1">
+            <label for="customGuestName">Misafirin Adı &amp; Soyadı / Aile Adı:</label>
+            <input type="text" id="customGuestName" placeholder="Örn: Sayın Selin &amp; Can Aksoy" class="form-input">
+          </div>
+          <button id="generateLinkBtn" class="btn-gold-glow btn-action">
+            <span>🔗 Özel Link Üret</span>
+          </button>
+        </div>
+
+        <!-- Generated Link Card -->
+        <div id="generatedLinkContainer" class="generated-link-box hidden">
+          <div class="link-display">
+            <input type="text" id="generatedUrlInput" readonly class="form-input link-input">
+            <button id="copyGeneratedUrlBtn" class="btn-glass">Kopyala</button>
+          </div>
+          <div class="whatsapp-share-group">
+            <button id="whatsappShareBtn" class="btn-whatsapp">
+              <span>💬 WhatsApp ile Davetiyeyi Gönder</span>
+            </button>
+            <p class="whatsapp-preview-text" id="whatsappPreviewText">
+              <!-- Preview text -->
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- İnteraktif Davetiye Tasarım Stüdyosu (Designer) -->
+  <section id="designer-section" class="section designer-section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="gold-subtitle">Canlı Stüdyo</span>
+        <h2 class="section-heading">Kendi Davetiyeni Canlı Tasarla</h2>
+        <p class="section-lead">
+          Dilediğiniz şablonu seçin, isimleri ve mekan bilgilerini girin; davetiyeniz anında ekranınızda canlansın!
+        </p>
+      </div>
+
+      <div class="designer-grid">
+        <!-- Controls Panel -->
+        <div class="designer-controls glass-panel">
+          <h3>🎨 Tasarım Ayarları</h3>
+
+          <div class="form-group">
+            <label>Şablon Teması Seçin:</label>
+            <div class="template-selector" id="templateSelector">
+              <!-- Templates injected dynamically -->
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="inputBrideName">Gelin Adı:</label>
+            <input type="text" id="inputBrideName" value="Elif" class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label for="inputGroomName">Damat Adı:</label>
+            <input type="text" id="inputGroomName" value="Kerem" class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label for="inputEventType">Etkinlik Türü:</label>
+            <select id="inputEventType" class="form-select">
+              <option value="Düğün Merasimi" selected>Düğün Merasimi</option>
+              <option value="Nişan Töreni">Nişan Töreni</option>
+              <option value="Kına Gecesi">Kına Gecesi</option>
+              <option value="Sünnet Düğünü">Sünnet Düğünü</option>
+              <option value="Nikah Kokteyli">Nikah Kokteyli</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group col-half">
+              <label for="inputEventDate">Tarih:</label>
+              <input type="date" id="inputEventDate" value="2026-10-24" class="form-input">
+            </div>
+            <div class="form-group col-half">
+              <label for="inputEventTime">Saat:</label>
+              <input type="time" id="inputEventTime" value="19:00" class="form-input">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="inputVenueName">Mekan / Salon Adı:</label>
+            <input type="text" id="inputVenueName" value="Grand Pera Balo Salonu" class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label for="inputVenueAddress">Şehir &amp; Açık Adres:</label>
+            <input type="text" id="inputVenueAddress" value="Beyoğlu, İstanbul" class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label for="inputInviteText">Davetiye Metni:</label>
+            <textarea id="inputInviteText" rows="3" class="form-input">Hayatımızın en özel gününde, birbirimize "Evet" derken siz değerli dostlarımızı aramızda görmekten büyük onur ve mutluluk duyarız.</textarea>
+          </div>
+
+          <button id="applyDesignerBtn" class="btn-gold-glow btn-full">
+            <span>✨ Tasarımı Uygula &amp; Kaydet</span>
+          </button>
+        </div>
+
+        <!-- Live Preview Panel -->
+        <div class="designer-preview-wrap">
+          <div class="preview-badge">Canlı Davetiye Görünümü</div>
+          <div class="designer-preview-card" id="designerCardPreview">
+            <!-- Mirror card preview -->
+            <div class="preview-card-inner">
+              <span class="preview-tag" id="liveTag">Düğün Merasimi</span>
+              <h2 class="preview-couple" id="liveCouple">Elif &amp; Kerem</h2>
+              <p class="preview-text" id="liveText">
+                Hayatımızın en özel gününde, birbirimize "Evet" derken siz değerli dostlarımızı aramızda görmekten büyük onur ve mutluluk duyarız.
+              </p>
+              <div class="preview-divider">💍 ✦ 💍</div>
+              <div class="preview-date-block" id="liveDateTimeBlock">24 Ekim 2026 • Saat 19:00</div>
+              <div class="preview-venue-block" id="liveVenueBlock">Grand Pera Balo Salonu, Beyoğlu / İstanbul</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Takı Gönder Modal -->
+  <div id="takiModal" class="modal-backdrop" aria-hidden="true" role="dialog">
+    <div class="modal-card glass-panel">
+      <button class="modal-close-btn" id="closeTakiModalBtn" aria-label="Kapat">&times;</button>
+      <div class="modal-header">
+        <span class="modal-item-icon" id="modalItemIcon">🪙</span>
+        <h3 id="modalItemTitle">Çeyrek Altın Tak</h3>
+        <p class="modal-item-price" id="modalItemPrice">5.350 ₺</p>
+      </div>
+
+      <form id="takiSendForm" class="modal-form">
+        <input type="hidden" id="modalItemId">
+
+        <div class="form-group" id="customAmountGroup" style="display: none;">
+          <label for="modalCustomAmount">Nakit Tutar (TL):</label>
+          <input type="number" id="modalCustomAmount" min="100" step="50" placeholder="1000" class="form-input">
+        </div>
+
+        <div class="form-group">
+          <label for="modalSenderName">Adınız ve Soyadınız / Aile Adı *</label>
+          <input type="text" id="modalSenderName" required placeholder="Örn: Ayşe &amp; Ali Kaya" class="form-input">
+        </div>
+
+        <div class="form-group">
+          <label for="modalMessage">Çifte Tebrik Mesajınız</label>
+          <textarea id="modalMessage" rows="2" placeholder="Bir ömür boyu mutluluklar dileriz..." class="form-input"></textarea>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="custom-checkbox-label">
+            <input type="checkbox" id="modalIsPrivate">
+            <span>İsmim ve hediyem sandık listesinde gizli kalsın</span>
+          </label>
+        </div>
+
+        <div class="payment-method-box">
+          <span class="pay-title">Ödeme Yöntemi:</span>
+          <div class="pay-chips">
+            <label class="pay-chip active">
+              <input type="radio" name="payType" value="card" checked> Kredi / Banka Kartı
+            </label>
+            <label class="pay-chip">
+              <input type="radio" name="payType" value="iban"> FAST / IBAN Havale
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-gold-glow btn-full" id="confirmTakiBtn">
+          <span>🎁 Takıyı Çifte Gönder</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Success Confetti Toast -->
+  <div id="toastSuccess" class="toast-message hidden">
+    <span class="toast-icon">🎉</span>
+    <span class="toast-text" id="toastMessageText">Takınız ve tebrik mesajınız başarıyla çifte iletildi!</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="Logo" class="footer-logo">
+        <h3 class="footer-title">Dijital Takı &amp; Davetiye</h3>
+        <p class="footer-tagline">Gelenekten Geleceğe Yeni Nesil Düğün &amp; Takı Deneyimi</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#hero">Ana Sayfa</a>
+        <a href="#invitation">Davetiye</a>
+        <a href="#taki-section">Takı Merasimi</a>
+        <a href="#rsvp-section">LCV Katılım</a>
+        <a href="#designer-section">Tasarım Stüdyosu</a>
+      </div>
+
+      <div class="footer-legal-links">
+        <a href="#kvkkModal" class="legal-link" id="kvkkOpenBtn">KVKK Aydınlatma Metni</a>
+        <span class="legal-sep">•</span>
+        <a href="#kvkkModal" class="legal-link" id="privacyOpenBtn">Gizlilik Politikası</a>
+        <span class="legal-sep">•</span>
+        <a href="#kvkkModal" class="legal-link" id="cookiesOpenBtn">Çerez Politikası</a>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="attribution">Created by <strong>11hopem</strong> (11 Hopem Software Ltd. Şti.)</p>
+        <p class="copyright">&copy; 2026 11hopem. All rights reserved. Lisanslı ve patent korumalı yazılım.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- KVKK & Legal Modal -->
+  <div id="kvkkModal" class="modal-backdrop" aria-hidden="true" role="dialog">
+    <div class="modal-card glass-panel" style="max-width: 600px;">
+      <button class="modal-close-btn" id="closeKvkkBtn" aria-label="Kapat">&times;</button>
+      <div class="modal-header">
+        <h3>⚖️ KVKK &amp; Gizlilik Aydınlatma Metni</h3>
+      </div>
+      <div class="modal-body legal-text" style="text-align: left; max-height: 350px; overflow-y: auto; font-size: 0.9rem; line-height: 1.6; color: #e2e8f0;">
+        <p><strong>1. Veri Sorumlusu:</strong> 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca, Dijital Takı &amp; Davetiye Platformu verileri 11 Hopem Software Ltd. Şti. güvencesiyle işlenmektedir.</p>
+        <p><strong>2. İşlenen Veriler ve Amaç:</strong> LCV katılım formunda belirtilen ad-soyad, katılım durumu ve takı tebrik mesajları, yalnızca ilgili etkinliğin organizasyonu ve çift ile paylaşılması amacıyla yerel güvenlik standartlarına uygun olarak işlenir.</p>
+        <p><strong>3. Veri Güvenliği:</strong> Verileriniz üçüncü şahıslara veya reklam ağlarına satılmaz. Sistemde Rule 17 standardında otonom şifreli yerel yedekleme uygulanmaktadır.</p>
+        <p><strong>4. Çerezler:</strong> Platformda oturum ve şablon tercihlerini hatırlamak amacıyla yalnızca zorunlu çerezler kullanılır.</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

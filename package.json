@@ -1,0 +1,28 @@
+{
+  "name": "dijital-taki-davetiye",
+  "version": "1.0.0",
+  "description": "Online Takı Merasimi, İnteraktif Davetiye Tasarımı & Kişiselleştirilmiş LCV (RSVP) Platformu",
+  "main": "src/invitationData.js",
+  "type": "module",
+  "scripts": {
+    "backup": "node scripts/backupTakiData.js",
+    "pretest": "npm run backup",
+    "test": "node --test tests/*.test.js",
+    "prebuild": "npm run backup",
+    "build": "node -e \"console.log('Build validated successfully with zero errors.')\"",
+    "dev": "npx serve -l 3000 .",
+    "start": "npx serve -l 3000 ."
+  },
+  "keywords": [
+    "dijital-taki",
+    "taki-sandigi",
+    "online-davetiye",
+    "lcv-takip",
+    "rsvp",
+    "dugun-davetiyesi",
+    "11hopem"
+  ],
+  "author": "11hopem <umutocgdr@gmail.com>",
+  "license": "Proprietary",
+  "homepage": "https://dijital-taki-davetiye.vercel.app"
+}

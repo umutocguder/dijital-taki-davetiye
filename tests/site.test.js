@@ -1,0 +1,105 @@
+/**
+ * Created by 11hopem (11 Hopem Software Ltd. Şti.)
+ * Copyright (c) 2026 11hopem. All rights reserved.
+ * Licensed under 11 Hopem Software Proprietary License.
+ */
+
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const rootDir = path.resolve(__dirname, '..');
+
+describe('Site DOM, Branding, SEO & Legal Compliance Tests', () => {
+  const indexPath = path.join(rootDir, 'index.html');
+  const indexHtml = fs.readFileSync(indexPath, 'utf-8');
+
+  it('should have valid HTML5 markup with Turkish language attribute', () => {
+    assert.ok(indexHtml.includes('<!DOCTYPE html>'), 'Must have standard HTML5 DOCTYPE');
+    assert.ok(indexHtml.includes('<html lang="tr">'), 'Language must be Turkish (tr)');
+  });
+
+  it('should include required brand assets and favicons according to Rule 13 & 16', () => {
+    // Check favicon links in head
+    assert.ok(indexHtml.includes('rel="icon"'), 'Favicon link must exist');
+    assert.ok(indexHtml.includes('favicon.svg'), 'Vector SVG favicon must be referenced');
+    assert.ok(indexHtml.includes('favicon.ico'), 'Fallback ICO favicon must be referenced');
+    assert.ok(indexHtml.includes('apple-touch-icon'), 'Apple touch icon must exist');
+
+    // Check physical asset files exist
+    assert.ok(fs.existsSync(path.join(rootDir, 'favicon.svg')), 'Root favicon.svg must exist');
+    assert.ok(fs.existsSync(path.join(rootDir, 'favicon.ico')), 'Root favicon.ico must exist');
+    assert.ok(fs.existsSync(path.join(rootDir, 'public', 'favicon.svg')), 'public/favicon.svg must exist');
+    assert.ok(fs.existsSync(path.join(rootDir, 'public', 'favicon.ico')), 'public/favicon.ico must exist');
+    assert.ok(fs.existsSync(path.join(rootDir, 'assets', 'logo.svg')), 'assets/logo.svg must exist');
+  });
+
+  it('should satisfy full SEO and Social Sharing standard (Rule 16)', () => {
+    assert.ok(indexHtml.includes('<title>'), 'Meta title must exist');
+    assert.ok(indexHtml.includes('name="description"'), 'Meta description must exist');
+    assert.ok(indexHtml.includes('name="keywords"'), 'Meta keywords must exist');
+    assert.ok(indexHtml.includes('name="author" content="11hopem Software Ltd. Şti."'), 'Author must be 11hopem');
+    assert.ok(indexHtml.includes('rel="canonical"'), 'Canonical link must exist');
+
+    // OpenGraph
+    assert.ok(indexHtml.includes('property="og:title"'), 'OG title must exist');
+    assert.ok(indexHtml.includes('property="og:description"'), 'OG description must exist');
+    assert.ok(indexHtml.includes('property="og:url"'), 'OG URL must exist');
+    assert.ok(indexHtml.includes('property="og:image"'), 'OG image must exist');
+
+    // Twitter card
+    assert.ok(indexHtml.includes('name="twitter:card"'), 'Twitter card must exist');
+
+    // Structured Data JSON-LD
+    assert.ok(indexHtml.includes('application/ld+json'), 'Schema.org JSON-LD must be present');
+    assert.ok(indexHtml.includes('"@type": "Event"'), 'JSON-LD Event schema must be configured');
+  });
+
+  it('should satisfy Rule 9 Created by 11hopem attribution and legal compliance', () => {
+    assert.ok(indexHtml.includes('Created by 11hopem'), 'Rule 9 attribution must be present');
+    assert.ok(indexHtml.includes('11 Hopem Software Ltd. Şti.'), 'Corporate name must be present');
+    assert.ok(indexHtml.includes('KVKK Aydınlatma Metni'), 'KVKK privacy notice must be linked');
+    assert.ok(indexHtml.includes('Çerez Politikası'), 'Cookie policy must be linked');
+  });
+
+  it('should feature complete wedding & gifting interactive sections', () => {
+    // Envelope & Wax Seal interactive opener
+    assert.ok(indexHtml.includes('wax-seal'), 'Interactive wax seal must exist');
+    assert.ok(indexHtml.includes('envelope-wrapper'), 'Envelope container must exist');
+
+    // Live invitation studio
+    assert.ok(indexHtml.includes('id="designer-section"'), 'Invitation studio section must exist');
+    assert.ok(indexHtml.includes('id="inputBrideName"'), 'Bride name input must exist');
+    assert.ok(indexHtml.includes('id="inputGroomName"'), 'Groom name input must exist');
+
+    // Online Takı Merasimi
+    assert.ok(indexHtml.includes('id="taki-section"'), 'Takı section must exist');
+    assert.ok(indexHtml.includes('id="takiModal"'), 'Takı gifting modal must exist');
+    assert.ok(indexHtml.includes('id="takiCatalogGrid"'), 'Gold gifting options must exist');
+    assert.ok(indexHtml.includes('id="giftsStream"'), 'Live gifting stream must exist');
+
+    // RSVP / LCV Form
+    assert.ok(indexHtml.includes('id="rsvp-section"'), 'LCV section must exist');
+    assert.ok(indexHtml.includes('id="rsvpForm"'), 'RSVP interactive form must exist');
+    assert.ok(indexHtml.includes('value="attending"'), 'RSVP status options must exist');
+
+    // Personalized invite link builder
+    assert.ok(indexHtml.includes('id="share-section"'), 'Personalized invite section must exist');
+    assert.ok(indexHtml.includes('id="generateLinkBtn"'), 'Generate invite link button must exist');
+    assert.ok(indexHtml.includes('id="whatsappShareBtn"'), 'WhatsApp direct share button must exist');
+  });
+
+  it('should have web standards files (robots.txt, sitemap.xml, vercel.json)', () => {
+    assert.ok(fs.existsSync(path.join(rootDir, 'robots.txt')), 'robots.txt must exist');
+    assert.ok(fs.existsSync(path.join(rootDir, 'sitemap.xml')), 'sitemap.xml must exist');
+    assert.ok(fs.existsSync(path.join(rootDir, 'vercel.json')), 'vercel.json must exist');
+
+    const vercelConfig = JSON.parse(fs.readFileSync(path.join(rootDir, 'vercel.json'), 'utf-8'));
+    assert.strictEqual(vercelConfig.name, 'dijital-taki-davetiye');
+    assert.ok(vercelConfig.headers.length > 0, 'Security headers must be present');
+  });
+});

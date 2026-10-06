@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Created by 11hopem (11 Hopem Software Ltd. Şti.) -->
+  <defs>
+    <linearGradient id="favGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCF6BA"/>
+      <stop offset="50%" stop-color="#BF953F"/>
+      <stop offset="100%" stop-color="#AA771C"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#1c0714"/>
+  <circle cx="27" cy="30" r="14" fill="none" stroke="url(#favGold)" stroke-width="4"/>
+  <circle cx="37" cy="30" r="14" fill="none" stroke="url(#favGold)" stroke-width="4"/>
+  <circle cx="32" cy="45" r="7" fill="#9B111E" stroke="url(#favGold)" stroke-width="2"/>
+  <text x="32" y="49" font-family="sans-serif" font-size="7" font-weight="bold" fill="#fff" text-anchor="middle">✨</text>
+</svg>

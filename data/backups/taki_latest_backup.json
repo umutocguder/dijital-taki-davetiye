@@ -1,0 +1,405 @@
+{
+  "version": "1.0.0",
+  "app": "Dijital Takı & Davetiye Platformu",
+  "timestamp": "2026-10-06T18:13:20.705Z",
+  "metadata": {
+    "project": "dijital-taki-davetiye",
+    "standard": "Rule 17 Autonomous Backup Standard",
+    "author": "11hopem <umutocgdr@gmail.com>",
+    "backupId": "taki-backup-1791310400706"
+  },
+  "data": {
+    "event": {
+      "id": "dugun-2026-elif-kerem",
+      "brideName": "Elif",
+      "groomName": "Kerem",
+      "eventType": "Düğün Merasimi",
+      "date": "2026-10-24",
+      "time": "19:00",
+      "venueName": "Grand Pera Balo Salonu",
+      "city": "İstanbul",
+      "address": "İstiklal Caddesi No: 142, Beyoğlu / İstanbul",
+      "mapUrl": "https://maps.google.com",
+      "selectedTemplate": "gold-foil",
+      "invitationText": "Hayatımızın en özel gününde, birbirimize 'Evet' derken siz değerli dostlarımızı aramızda görmekten büyük onur ve mutluluk duyarız.",
+      "iban": "TR92 0006 2000 0001 2345 6789 01",
+      "bankName": "Garanti BBVA",
+      "accountHolder": "Elif & Kerem Evlilik Hesabı"
+    },
+    "takilar": [
+      {
+        "id": "GIFT-1001",
+        "senderName": "Ahmet & Melis Yılmaz",
+        "itemId": "tam-altin",
+        "itemName": "Tam Altın (Ziynet)",
+        "amount": 21400,
+        "goldGrams": 7,
+        "message": "Bir ömür boyu mutluluklar dileriz, sevginiz daim olsun!",
+        "isPrivate": false,
+        "date": "2026-10-06T15:20:00Z"
+      },
+      {
+        "id": "GIFT-1002",
+        "senderName": "Zeynep Demir",
+        "itemId": "ceyrek-altin",
+        "itemName": "Çeyrek Altın",
+        "amount": 5350,
+        "goldGrams": 1.75,
+        "message": "Canım Elif ve Kerem, harika bir yuvanız olsun!",
+        "isPrivate": false,
+        "date": "2026-10-06T16:45:00Z"
+      },
+      {
+        "id": "GIFT-1003",
+        "senderName": "Gizli Bir Dost",
+        "itemId": "bilezik-22k",
+        "itemName": "22 Ayar Burma Bilezik",
+        "amount": 46500,
+        "goldGrams": 15,
+        "message": "Tebrik ederiz, sonsuz mutluluklar.",
+        "isPrivate": true,
+        "date": "2026-10-06T17:10:00Z"
+      }
+    ],
+    "rsvpList": [
+      {
+        "id": "RSVP-1001",
+        "guestName": "Volkan Öçgüder",
+        "status": "attending",
+        "guestCount": 2,
+        "childrenCount": 0,
+        "dietary": "standard",
+        "note": "Orada olacağız, sabırsızlıkla bekliyoruz!",
+        "date": "2026-10-06T14:10:00Z"
+      },
+      {
+        "id": "RSVP-1002",
+        "guestName": "Selin & Can Aksoy",
+        "status": "attending",
+        "guestCount": 2,
+        "childrenCount": 1,
+        "dietary": "vegetarian",
+        "note": "Küçük kızımızla geliyoruz.",
+        "date": "2026-10-06T15:30:00Z"
+      },
+      {
+        "id": "RSVP-1003",
+        "guestName": "Murat Çelik",
+        "status": "declined",
+        "guestCount": 0,
+        "childrenCount": 0,
+        "dietary": "standard",
+        "note": "Şehir dışındayım maalesef, kalbim sizinle!",
+        "date": "2026-10-06T16:00:00Z"
+      }
+    ],
+    "stats": {
+      "totalCount": 3,
+      "totalGifts": 3,
+      "totalCash": 73250,
+      "totalValueTRY": 73250,
+      "totalGoldGrams": 23.75,
+      "formattedTotalTRY": "73.250 ₺"
+    },
+    "rsvpStats": {
+      "totalResponses": 3,
+      "attendingCount": 2,
+      "declinedCount": 1,
+      "totalGuests": 4,
+      "totalAttendingGuests": 4,
+      "totalChildren": 1
+    },
+    "catalog": [
+      {
+        "id": "gram-altin",
+        "name": "Gram Altın (24K)",
+        "goldGrams": 1,
+        "estimatedPrice": 3250,
+        "badge": "Popüler",
+        "icon": "🪙"
+      },
+      {
+        "id": "ceyrek-altin",
+        "name": "Çeyrek Altın",
+        "goldGrams": 1.75,
+        "estimatedPrice": 5350,
+        "badge": "Geleneksel",
+        "icon": "🥇"
+      },
+      {
+        "id": "yarim-altin",
+        "name": "Yarım Altın",
+        "goldGrams": 3.5,
+        "estimatedPrice": 10700,
+        "badge": "Seçkin",
+        "icon": "👑"
+      },
+      {
+        "id": "tam-altin",
+        "name": "Tam Altın (Ziynet)",
+        "goldGrams": 7,
+        "estimatedPrice": 21400,
+        "badge": "Özel",
+        "icon": "✨"
+      },
+      {
+        "id": "ata-altin",
+        "name": "Cumhuriyet / Ata Altını",
+        "goldGrams": 7.21,
+        "estimatedPrice": 22100,
+        "badge": "Asil",
+        "icon": "🏛️"
+      },
+      {
+        "id": "bilezik-22k",
+        "name": "22 Ayar Burma Bilezik",
+        "goldGrams": 15,
+        "estimatedPrice": 46500,
+        "badge": "Lüks",
+        "icon": "💍"
+      },
+      {
+        "id": "nakit-hediye",
+        "name": "Özel Tutar / Nakit Takı",
+        "goldGrams": 0,
+        "estimatedPrice": 1000,
+        "badge": "Esnek",
+        "icon": "💳"
+      }
+    ],
+    "templates": [
+      {
+        "id": "gold-foil",
+        "name": "Altın Varak (Gold Foil)",
+        "themeClass": "theme-gold-foil",
+        "bgColor": "#1a0815",
+        "accentColor": "#f6d365",
+        "fontFamily": "'Playfair Display', serif"
+      },
+      {
+        "id": "royal-velvet",
+        "name": "Kraliyet Kadifesi (Royal Velvet)",
+        "themeClass": "theme-royal-velvet",
+        "bgColor": "#4a0e17",
+        "accentColor": "#ffd1dc",
+        "fontFamily": "'Great Vibes', cursive"
+      },
+      {
+        "id": "boho-floral",
+        "name": "Bohem Botanik (Floral Garden)",
+        "themeClass": "theme-boho-floral",
+        "bgColor": "#0f231a",
+        "accentColor": "#a8e6cf",
+        "fontFamily": "'Playfair Display', serif"
+      },
+      {
+        "id": "modern-minimal",
+        "name": "Modern Gece Siyahı (Minimalist)",
+        "themeClass": "theme-modern-minimal",
+        "bgColor": "#09090b",
+        "accentColor": "#ffffff",
+        "fontFamily": "'Inter', sans-serif"
+      }
+    ]
+  },
+  "event": {
+    "id": "dugun-2026-elif-kerem",
+    "brideName": "Elif",
+    "groomName": "Kerem",
+    "eventType": "Düğün Merasimi",
+    "date": "2026-10-24",
+    "time": "19:00",
+    "venueName": "Grand Pera Balo Salonu",
+    "city": "İstanbul",
+    "address": "İstiklal Caddesi No: 142, Beyoğlu / İstanbul",
+    "mapUrl": "https://maps.google.com",
+    "selectedTemplate": "gold-foil",
+    "invitationText": "Hayatımızın en özel gününde, birbirimize 'Evet' derken siz değerli dostlarımızı aramızda görmekten büyük onur ve mutluluk duyarız.",
+    "iban": "TR92 0006 2000 0001 2345 6789 01",
+    "bankName": "Garanti BBVA",
+    "accountHolder": "Elif & Kerem Evlilik Hesabı"
+  },
+  "counts": {
+    "catalogItems": 7,
+    "templates": 4,
+    "gifts": 3,
+    "rsvps": 3
+  },
+  "stats": {
+    "taki": {
+      "totalCount": 3,
+      "totalGifts": 3,
+      "totalCash": 73250,
+      "totalValueTRY": 73250,
+      "totalGoldGrams": 23.75,
+      "formattedTotalTRY": "73.250 ₺"
+    },
+    "rsvp": {
+      "totalResponses": 3,
+      "attendingCount": 2,
+      "declinedCount": 1,
+      "totalGuests": 4,
+      "totalAttendingGuests": 4,
+      "totalChildren": 1
+    }
+  },
+  "catalog": [
+    {
+      "id": "gram-altin",
+      "name": "Gram Altın (24K)",
+      "goldGrams": 1,
+      "estimatedPrice": 3250,
+      "badge": "Popüler",
+      "icon": "🪙"
+    },
+    {
+      "id": "ceyrek-altin",
+      "name": "Çeyrek Altın",
+      "goldGrams": 1.75,
+      "estimatedPrice": 5350,
+      "badge": "Geleneksel",
+      "icon": "🥇"
+    },
+    {
+      "id": "yarim-altin",
+      "name": "Yarım Altın",
+      "goldGrams": 3.5,
+      "estimatedPrice": 10700,
+      "badge": "Seçkin",
+      "icon": "👑"
+    },
+    {
+      "id": "tam-altin",
+      "name": "Tam Altın (Ziynet)",
+      "goldGrams": 7,
+      "estimatedPrice": 21400,
+      "badge": "Özel",
+      "icon": "✨"
+    },
+    {
+      "id": "ata-altin",
+      "name": "Cumhuriyet / Ata Altını",
+      "goldGrams": 7.21,
+      "estimatedPrice": 22100,
+      "badge": "Asil",
+      "icon": "🏛️"
+    },
+    {
+      "id": "bilezik-22k",
+      "name": "22 Ayar Burma Bilezik",
+      "goldGrams": 15,
+      "estimatedPrice": 46500,
+      "badge": "Lüks",
+      "icon": "💍"
+    },
+    {
+      "id": "nakit-hediye",
+      "name": "Özel Tutar / Nakit Takı",
+      "goldGrams": 0,
+      "estimatedPrice": 1000,
+      "badge": "Esnek",
+      "icon": "💳"
+    }
+  ],
+  "templates": [
+    {
+      "id": "gold-foil",
+      "name": "Altın Varak (Gold Foil)",
+      "themeClass": "theme-gold-foil",
+      "bgColor": "#1a0815",
+      "accentColor": "#f6d365",
+      "fontFamily": "'Playfair Display', serif"
+    },
+    {
+      "id": "royal-velvet",
+      "name": "Kraliyet Kadifesi (Royal Velvet)",
+      "themeClass": "theme-royal-velvet",
+      "bgColor": "#4a0e17",
+      "accentColor": "#ffd1dc",
+      "fontFamily": "'Great Vibes', cursive"
+    },
+    {
+      "id": "boho-floral",
+      "name": "Bohem Botanik (Floral Garden)",
+      "themeClass": "theme-boho-floral",
+      "bgColor": "#0f231a",
+      "accentColor": "#a8e6cf",
+      "fontFamily": "'Playfair Display', serif"
+    },
+    {
+      "id": "modern-minimal",
+      "name": "Modern Gece Siyahı (Minimalist)",
+      "themeClass": "theme-modern-minimal",
+      "bgColor": "#09090b",
+      "accentColor": "#ffffff",
+      "fontFamily": "'Inter', sans-serif"
+    }
+  ],
+  "gifts": [
+    {
+      "id": "GIFT-1001",
+      "senderName": "Ahmet & Melis Yılmaz",
+      "itemId": "tam-altin",
+      "itemName": "Tam Altın (Ziynet)",
+      "amount": 21400,
+      "goldGrams": 7,
+      "message": "Bir ömür boyu mutluluklar dileriz, sevginiz daim olsun!",
+      "isPrivate": false,
+      "date": "2026-10-06T15:20:00Z"
+    },
+    {
+      "id": "GIFT-1002",
+      "senderName": "Zeynep Demir",
+      "itemId": "ceyrek-altin",
+      "itemName": "Çeyrek Altın",
+      "amount": 5350,
+      "goldGrams": 1.75,
+      "message": "Canım Elif ve Kerem, harika bir yuvanız olsun!",
+      "isPrivate": false,
+      "date": "2026-10-06T16:45:00Z"
+    },
+    {
+      "id": "GIFT-1003",
+      "senderName": "Gizli Bir Dost",
+      "itemId": "bilezik-22k",
+      "itemName": "22 Ayar Burma Bilezik",
+      "amount": 46500,
+      "goldGrams": 15,
+      "message": "Tebrik ederiz, sonsuz mutluluklar.",
+      "isPrivate": true,
+      "date": "2026-10-06T17:10:00Z"
+    }
+  ],
+  "rsvps": [
+    {
+      "id": "RSVP-1001",
+      "guestName": "Volkan Öçgüder",
+      "status": "attending",
+      "guestCount": 2,
+      "childrenCount": 0,
+      "dietary": "standard",
+      "note": "Orada olacağız, sabırsızlıkla bekliyoruz!",
+      "date": "2026-10-06T14:10:00Z"
+    },
+    {
+      "id": "RSVP-1002",
+      "guestName": "Selin & Can Aksoy",
+      "status": "attending",
+      "guestCount": 2,
+      "childrenCount": 1,
+      "dietary": "vegetarian",
+      "note": "Küçük kızımızla geliyoruz.",
+      "date": "2026-10-06T15:30:00Z"
+    },
+    {
+      "id": "RSVP-1003",
+      "guestName": "Murat Çelik",
+      "status": "declined",
+      "guestCount": 0,
+      "childrenCount": 0,
+      "dietary": "standard",
+      "note": "Şehir dışındayım maalesef, kalbim sizinle!",
+      "date": "2026-10-06T16:00:00Z"
+    }
+  ]
+}
