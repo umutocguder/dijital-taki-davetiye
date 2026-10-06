@@ -41,9 +41,14 @@ Kullanıcının "online takı takılabilen bir web sitesi yapar mısın aynı an
 - `tests/site.test.js`, `tests/taki.test.js`, `tests/backup.test.js`
 - `package.json`, `vercel.json`
 
+#### Mevcut Durum ve Doğrulama
+- **Otomatik Testler**: 17 birim ve entegrasyon testi koşturuldu, 17/17 (%100) başarıyla tamamlandı (`node --test tests/*.test.js`).
+- **Otonom Yedekleme**: Rule 17 standardı uyarınca `npm test` ve `npm run build` öncesinde `scripts/backupTakiData.js` çalıştırılarak `data/backups/taki_latest_backup.json` ve `taki_checksums.json` otonom üretildi.
+- **GitHub**: Özel repo [`umutocguder/dijital-taki-davetiye`](https://github.com/umutocguder/dijital-taki-davetiye) oluşturuldu, tüm kaynak kodlar pushlandı.
+- **Vercel Canlı Dağıtımı**: [`https://dijital-taki-davetiye.vercel.app`](https://dijital-taki-davetiye.vercel.app) üzerinden HTTP/2 200 OK ile yayında. Güvenlik başlıkları, favicon ve SEO metatagleri teyit edildi.
+- **Trello**: Kart `Yayında` listesine taşındı ve kapsamlı AI teknik notu karta yorum olarak eklendi.
+
 #### Sıradaki Adımlar
-1. Varlıkların, logo ve faviconların üretilmesi.
-2. Davetiye stüdyosu, takı sandığı ve LCV motorunun kodlanması.
-3. Otomatik testlerin çalıştırılması (%100 Başarı).
-4. GitHub Private repo oluşturulması ve kodların pushlanması.
-5. Vercel prod dağıtımının yapılması ve Trello kartının `Yayında` listesine taşınması.
+- Canlı ortamda kullanıcı geri bildirimlerinin takibi.
+- İleride gereksinim halinde gerçek zamanlı WebSocket / Supabase DB canlı senkronizasyonunun entegre edilmesi.
+
