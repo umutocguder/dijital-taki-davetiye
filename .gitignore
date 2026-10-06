@@ -12,3 +12,4 @@ logs/
 data/backups/taki_backup_*.json
 !data/backups/taki_latest_backup.json
 !data/backups/taki_checksums.json
+.vercel
