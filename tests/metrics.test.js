@@ -28,10 +28,10 @@ describe('Rule 18 Firebase Metrics & Telemetry Tests', () => {
 
   it('should record page view events with expected metadata', () => {
     const tracker = new FirebaseMetricsTracker();
-    const event = tracker.trackPageView('Dijital Takı & Davetiye');
+    const event = tracker.trackPageView('Digital Wedding & Invitation');
 
     assert.strictEqual(event.event, 'page_view');
-    assert.strictEqual(event.page_title, 'Dijital Takı & Davetiye');
+    assert.strictEqual(event.page_title, 'Digital Wedding & Invitation');
     assert.strictEqual(event.projectId, 'hopem-software-cloud');
     assert.ok(event.timestamp);
   });
@@ -46,7 +46,7 @@ describe('Rule 18 Firebase Metrics & Telemetry Tests', () => {
 
   it('should record taki catalog selection events', () => {
     const tracker = new FirebaseMetricsTracker();
-    const event = tracker.trackTakiCatalogSelected('ceyrek-altin', 'Çeyrek Altın', 5350);
+    const event = tracker.trackTakiCatalogSelected('ceyrek-altin', 'Quarter Gold', 5350);
 
     assert.strictEqual(event.event, 'taki_catalog_selected');
     assert.strictEqual(event.item_id, 'ceyrek-altin');
@@ -56,7 +56,7 @@ describe('Rule 18 Firebase Metrics & Telemetry Tests', () => {
 
   it('should record taki gift sent conversion events', () => {
     const tracker = new FirebaseMetricsTracker();
-    const event = tracker.trackTakiGiftSent('tam-altin', 'Tam Altın', 21400, false, true);
+    const event = tracker.trackTakiGiftSent('tam-altin', 'Full Gold', 21400, false, true);
 
     assert.strictEqual(event.event, 'taki_gift_sent');
     assert.strictEqual(event.item_id, 'tam-altin');
@@ -78,7 +78,7 @@ describe('Rule 18 Firebase Metrics & Telemetry Tests', () => {
 
   it('should record personalized link generation and WhatsApp share clicks', () => {
     const tracker = new FirebaseMetricsTracker();
-    const linkEvent = tracker.trackPersonalizedLinkGenerated('Dr. Selim Yılmaz');
+    const linkEvent = tracker.trackPersonalizedLinkGenerated('Dr. Selim Yilmaz');
     const shareEvent = tracker.trackWhatsAppShare('personalized_invite');
 
     assert.strictEqual(linkEvent.event, 'personalized_link_generated');
@@ -91,7 +91,7 @@ describe('Rule 18 Firebase Metrics & Telemetry Tests', () => {
 
   it('should record invitation template switches in design studio', () => {
     const tracker = new FirebaseMetricsTracker();
-    const event = tracker.trackTemplateChanged('royal-velvet', 'Kraliyet Kadifesi');
+    const event = tracker.trackTemplateChanged('royal-velvet', 'Royal Velvet');
 
     assert.strictEqual(event.event, 'invitation_template_changed');
     assert.strictEqual(event.template_id, 'royal-velvet');

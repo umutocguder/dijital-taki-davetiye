@@ -22,13 +22,13 @@ describe('Gold Catalog & Invitation Data Tests', () => {
   it('should have complete gold gifting catalog with all denominations', () => {
     assert.ok(GOLD_CATALOG.length >= 7, 'Gold catalog should include at least 7 items');
     const catalogIds = GOLD_CATALOG.map((item) => item.id);
-    assert.ok(catalogIds.some((id) => id.includes('gram')), 'Should include Gram Altın');
-    assert.ok(catalogIds.some((id) => id.includes('ceyrek')), 'Should include Çeyrek Altın');
-    assert.ok(catalogIds.some((id) => id.includes('yarim')), 'Should include Yarım Altın');
-    assert.ok(catalogIds.some((id) => id.includes('tam')), 'Should include Tam Altın');
-    assert.ok(catalogIds.some((id) => id.includes('ata')), 'Should include Ata Lira');
-    assert.ok(catalogIds.some((id) => id.includes('bilezik')), 'Should include Burma Bilezik');
-    assert.ok(catalogIds.some((id) => id.includes('nakit')), 'Should include Nakit Hediye');
+    assert.ok(catalogIds.some((id) => id.includes('gram')), 'Should include Gram Gold');
+    assert.ok(catalogIds.some((id) => id.includes('ceyrek')), 'Should include Quarter Gold');
+    assert.ok(catalogIds.some((id) => id.includes('yarim')), 'Should include Half Gold');
+    assert.ok(catalogIds.some((id) => id.includes('tam')), 'Should include Full Gold');
+    assert.ok(catalogIds.some((id) => id.includes('ata')), 'Should include Ata Coin');
+    assert.ok(catalogIds.some((id) => id.includes('bilezik')), 'Should include Gold Bracelet');
+    assert.ok(catalogIds.some((id) => id.includes('nakit')), 'Should include Cash Gift');
 
     // Verify all prices and weights are positive numbers
     for (const item of GOLD_CATALOG) {
@@ -48,7 +48,7 @@ describe('Gold Catalog & Invitation Data Tests', () => {
     assert.ok(templateIds.includes('modern-minimal'));
   });
 
-  it('should calculate initial takı gift statistics accurately', () => {
+  it('should calculate initial gift statistics accurately', () => {
     const stats = calculateTakiStats(mockTakilar);
     assert.strictEqual(typeof stats.totalGifts, 'number');
     assert.ok(stats.totalGifts > 0, 'Total gifts should be greater than zero');
@@ -58,7 +58,7 @@ describe('Gold Catalog & Invitation Data Tests', () => {
     assert.ok(stats.formattedTotalTRY.includes('₺'), 'Formatted TRY value must contain currency symbol');
   });
 
-  it('should calculate initial RSVP (LCV) statistics accurately', () => {
+  it('should calculate initial RSVP statistics accurately', () => {
     const rsvpStats = calculateRsvpStats(mockRsvpList);
     assert.strictEqual(typeof rsvpStats.totalResponses, 'number');
     assert.strictEqual(typeof rsvpStats.attendingCount, 'number');
@@ -76,7 +76,7 @@ describe('Gold Catalog & Invitation Data Tests', () => {
 
   it('should generate personalized invitation URLs with proper encoding', () => {
     const baseUrl = 'https://dijital-taki-davetiye.vercel.app';
-    const guestName = 'Ayşe & Mehmet Çelik';
+    const guestName = 'Ayse & Mehmet Celik';
     const url = generatePersonalizedInviteUrl(baseUrl, guestName, 2);
 
     assert.ok(url.startsWith(baseUrl));
@@ -88,14 +88,14 @@ describe('Gold Catalog & Invitation Data Tests', () => {
     assert.strictEqual(parsed.searchParams.get('guests'), '2');
   });
 
-  it('should add a new takı gift and update live statistics dynamically', () => {
+  it('should add a new wedding gift and update live statistics dynamically', () => {
     const testList = [...mockTakilar];
     const initialStats = calculateTakiStats(testList);
 
     const newGift = {
-      sender: 'Test Davetli',
+      sender: 'Test Guest',
       item: 'ata-altin',
-      message: 'Ömür boyu mutluluklar!',
+      message: 'Best wishes for a lifetime of happiness!',
       date: '2026-10-06 14:00',
     };
 
@@ -114,11 +114,11 @@ describe('Gold Catalog & Invitation Data Tests', () => {
     const initialStats = calculateRsvpStats(testRsvpList);
 
     const newResponse = {
-      name: 'Dr. Selim Yılmaz',
+      name: 'Dr. Selim Yilmaz',
       phone: '+90 532 999 88 77',
       status: 'attending',
       guestCount: 3,
-      note: 'Düğünde görüşmek üzere!',
+      note: 'See you at the wedding!',
     };
 
     const updatedList = addRsvpResponse(testRsvpList, newResponse);

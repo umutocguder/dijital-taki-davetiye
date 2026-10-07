@@ -30,9 +30,9 @@ describe('Rule 17 Autonomous Backup Engine Tests', () => {
     assert.strictEqual(content.metadata.project, 'dijital-taki-davetiye');
     assert.strictEqual(content.metadata.standard, 'Rule 17 Autonomous Backup Standard');
     assert.strictEqual(content.metadata.author, '11hopem <umutocgdr@gmail.com>');
-    assert.ok(Array.isArray(content.data.takilar), 'Takılar array must be present');
+    assert.ok(Array.isArray(content.data.takilar), 'Gifts array must be present');
     assert.ok(Array.isArray(content.data.rsvpList), 'RSVP list array must be present');
-    assert.ok(content.data.stats, 'Takı stats must be present');
+    assert.ok(content.data.stats, 'Gifts stats must be present');
     assert.ok(content.data.rsvpStats, 'RSVP stats must be present');
   });
 
@@ -73,7 +73,7 @@ describe('Rule 17 Autonomous Backup Engine Tests', () => {
 
     const restoredData = restoreLatestBackup();
     assert.ok(restoredData, 'Restored data must not be null');
-    assert.ok(Array.isArray(restoredData.takilar), 'Restored data must contain takılar');
+    assert.ok(Array.isArray(restoredData.takilar), 'Restored data must contain gifts array');
     assert.ok(Array.isArray(restoredData.rsvpList), 'Restored data must contain rsvpList');
     assert.ok(restoredData.stats.totalGifts > 0, 'Restored gifts count must be greater than zero');
   });

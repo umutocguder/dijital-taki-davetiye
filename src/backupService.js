@@ -44,7 +44,7 @@ export function createTakiBackup(customEvent = null, customGifts = null, customR
 
   const payload = {
     version: '1.0.0',
-    app: 'Dijital Takı & Davetiye Platformu',
+    app: 'Digital Gifting & Invitation Platform',
     timestamp: new Date().toISOString(),
     metadata: {
       project: 'dijital-taki-davetiye',
