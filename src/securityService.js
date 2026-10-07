@@ -11,13 +11,16 @@
 const activeCaptchas = new Map();
 const rateLimitStore = new Map();
 const activeSessions = new Map();
+const revokedTokensBlacklist = new Map();
 const securityAuditLogs = [];
 
 // --- Configurable Constants ---
 export const CAPTCHA_TTL_MS = 3 * 60 * 1000; // 3 minutes
 export const SESSION_TTL_MS = 30 * 60 * 1000; // 30 minutes
+export const ACCESS_TOKEN_TTL_MS = 15 * 60 * 1000; // 15 minutes (Rule 21: short-lived access token)
 export const MAX_LOGIN_ATTEMPTS = 5;
 export const LOCKOUT_DURATION_MS = 60 * 1000; // 60 seconds
+export const TOKEN_SIGNING_SECRET = "11hopem-wedding-sec-key-2026-c9f28d81a";
 
 // Default Admin Credentials (Salted SHA-256)
 // Password: "Dugun2026!"
@@ -546,11 +549,19 @@ export async function authenticateAdmin({
     createdAt: Date.now()
   });
 
+  // Issue Cryptographic Short-Lived Access Token (Rule 21)
+  const accessToken = await signAuthToken({
+    sub: cleanEmail,
+    role: sessionUser.role,
+    permissions: sessionUser.permissions
+  });
+
   logSecurityEvent('AUTH_SUCCESS', 'INFO', { email: cleanEmail, sessionToken: sessionToken.slice(0, 8) + '...' });
 
   return {
     success: true,
     token: sessionToken,
+    accessToken,
     user: sessionUser,
     expiresAt
   };
@@ -564,6 +575,10 @@ export async function authenticateAdmin({
 export function validateSession(token) {
   if (!token || typeof token !== 'string') {
     return { valid: false, error: 'Oturum anahtarı bulunamadı.' };
+  }
+
+  if (isTokenRevoked(token)) {
+    return { valid: false, error: 'Oturum sonlandırılmış (kara listede).' };
   }
 
   const session = activeSessions.get(token);
@@ -583,12 +598,13 @@ export function validateSession(token) {
 }
 
 /**
- * Terminates session.
+ * Terminates session and places token on revocation blacklist.
  * @param {string} token
  * @returns {boolean}
  */
 export function terminateSession(token) {
   if (!token) return false;
+  revokedTokensBlacklist.set(token, { revokedAt: Date.now(), reason: 'USER_LOGOUT' });
   const existed = activeSessions.has(token);
   if (existed) {
     activeSessions.delete(token);
@@ -597,7 +613,177 @@ export function terminateSession(token) {
   return existed;
 }
 
-// --- 6. Security Audit Logger ---
+// --- 6. Cryptographic Token Lifecycle & Blacklist (Rule 21) ---
+
+/**
+ * Encodes string to Base64URL format.
+ * @param {string} str
+ * @returns {string}
+ */
+export function base64UrlEncode(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = '';
+  for (let i = 0; i < bytes.byteLength; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary)
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
+}
+
+/**
+ * Decodes Base64URL string back to original UTF-8 string.
+ * @param {string} base64Url
+ * @returns {string}
+ */
+export function base64UrlDecode(base64Url) {
+  let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+  while (base64.length % 4) {
+    base64 += '=';
+  }
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+/**
+ * Computes HMAC-SHA256 hex signature using Web Crypto API.
+ * @param {string} message
+ * @param {string} secret
+ * @returns {Promise<string>}
+ */
+export async function computeHmacSha256(message, secret) {
+  const enc = new TextEncoder();
+  const key = await globalThis.crypto.subtle.importKey(
+    'raw',
+    enc.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const signature = await globalThis.crypto.subtle.sign('HMAC', key, enc.encode(message));
+  const hashArray = Array.from(new Uint8Array(signature));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * Signs and issues a cryptographically verified, short-lived access token (Rule 21).
+ * @param {object} payload
+ * @param {string} [secret]
+ * @param {number} [expiresInMs]
+ * @returns {Promise<string>}
+ */
+export async function signAuthToken(payload = {}, secret = TOKEN_SIGNING_SECRET, expiresInMs = ACCESS_TOKEN_TTL_MS) {
+  const header = { alg: 'HS256', typ: 'JWT' };
+  const exp = Date.now() + expiresInMs;
+  const jti = generateRandomHex(16);
+  const fullPayload = {
+    ...payload,
+    exp,
+    jti,
+    iat: Date.now()
+  };
+
+  const b64Header = base64UrlEncode(JSON.stringify(header));
+  const b64Payload = base64UrlEncode(JSON.stringify(fullPayload));
+  const message = `${b64Header}.${b64Payload}`;
+  const signature = await computeHmacSha256(message, secret);
+
+  return `${message}.${signature}`;
+}
+
+/**
+ * Checks if a token or unique token ID (jti) is in the revocation blacklist.
+ * @param {string} tokenOrJti
+ * @returns {boolean}
+ */
+export function isTokenRevoked(tokenOrJti) {
+  if (!tokenOrJti) return false;
+  return revokedTokensBlacklist.has(tokenOrJti);
+}
+
+/**
+ * Revokes an access/session token and permanently blacklists it (Rule 21).
+ * @param {string} token
+ * @param {string} [reason]
+ * @returns {boolean}
+ */
+export function revokeToken(token, reason = 'LOGOUT') {
+  if (!token || typeof token !== 'string') return false;
+
+  revokedTokensBlacklist.set(token, { revokedAt: Date.now(), reason });
+
+  // Extract jti if signed JWT format
+  try {
+    const parts = token.split('.');
+    if (parts.length === 3) {
+      const payload = JSON.parse(base64UrlDecode(parts[1]));
+      if (payload && payload.jti) {
+        revokedTokensBlacklist.set(payload.jti, { revokedAt: Date.now(), reason });
+      }
+    }
+  } catch {
+    // Ignore parse error for non-JWT tokens
+  }
+
+  terminateSession(token);
+  logSecurityEvent('TOKEN_REVOKED', 'INFO', { reason, tokenPrefix: token.slice(0, 8) + '...' });
+  return true;
+}
+
+/**
+ * Verifies cryptographic integrity, expiry and revocation status of an access token.
+ * @param {string} token
+ * @param {string} [secret]
+ * @returns {Promise<{ valid: boolean, payload?: object, error?: string }>}
+ */
+export async function verifyAuthToken(token, secret = TOKEN_SIGNING_SECRET) {
+  if (!token || typeof token !== 'string') {
+    return { valid: false, error: 'Token bulunamadı.' };
+  }
+
+  if (isTokenRevoked(token)) {
+    return { valid: false, error: 'Token iptal edilmiş (kara listede).' };
+  }
+
+  const parts = token.split('.');
+  if (parts.length !== 3) {
+    return { valid: false, error: 'Geçersiz token formatı.' };
+  }
+
+  const [b64Header, b64Payload, signature] = parts;
+  const message = `${b64Header}.${b64Payload}`;
+  const expectedSig = await computeHmacSha256(message, secret);
+
+  if (!timingSafeEqual(signature, expectedSig)) {
+    logSecurityEvent('TOKEN_TAMPER_DETECTED', 'CRITICAL', { signaturePrefix: signature.slice(0, 8) });
+    return { valid: false, error: 'Geçersiz token imzası (güvenlik ihlali / veri tahrifatı tespit edildi).' };
+  }
+
+  let payload;
+  try {
+    payload = JSON.parse(base64UrlDecode(b64Payload));
+  } catch {
+    return { valid: false, error: 'Token içeriği çözülemedi.' };
+  }
+
+  if (payload.jti && isTokenRevoked(payload.jti)) {
+    return { valid: false, error: 'Token iptal edilmiş (kara listede).' };
+  }
+
+  if (payload.exp && Date.now() > payload.exp) {
+    logSecurityEvent('TOKEN_EXPIRED', 'INFO', { jti: payload.jti });
+    return { valid: false, error: 'Token süresi dolmuş.' };
+  }
+
+  return { valid: true, payload };
+}
+
+// --- 7. Security Audit Logger ---
 
 /**
  * Logs a security event to in-memory audit ledger.
@@ -649,5 +835,6 @@ export function resetSecurityState() {
   activeCaptchas.clear();
   rateLimitStore.clear();
   activeSessions.clear();
+  revokedTokensBlacklist.clear();
   securityAuditLogs.length = 0;
 }

@@ -1,137 +1,5 @@
 [
   {
-    "timestamp": "2026-10-07T06:19:55.862Z",
-    "app": "Dijital Takı & Davetiye Platformu",
-    "eventId": "dugun-2026-elif-kerem",
-    "giftsCount": 3,
-    "rsvpsCount": 3,
-    "sha256": "c6cd3e64467a82d49f746544526931785e350df2fb6229ad9e657b3d5fda92d3",
-    "fileSize": 11107,
-    "backupFile": "taki_backup_2026-10-07T06-19-55-862Z.json",
-    "latestBackupFile": "taki_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-07T06:19:56.043Z",
-    "app": "Dijital Takı & Davetiye Platformu",
-    "eventId": "dugun-2026-elif-kerem",
-    "giftsCount": 3,
-    "rsvpsCount": 3,
-    "sha256": "975f60665a7243086dde32285e2da6a1380bca337efc6a97899d13bb94ec9174",
-    "fileSize": 11107,
-    "backupFile": "taki_backup_2026-10-07T06-19-56-043Z.json",
-    "latestBackupFile": "taki_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-07T06:19:56.045Z",
-    "app": "Dijital Takı & Davetiye Platformu",
-    "eventId": "dugun-2026-elif-kerem",
-    "giftsCount": 3,
-    "rsvpsCount": 3,
-    "sha256": "fe34e368a68d6f2bcdb8b44ce5b219b4a73eca9a89fe0dc33ea846a1b9f7d70f",
-    "fileSize": 11107,
-    "backupFile": "taki_backup_2026-10-07T06-19-56-045Z.json",
-    "latestBackupFile": "taki_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-07T06:19:56.046Z",
-    "app": "Dijital Takı & Davetiye Platformu",
-    "eventId": "dugun-2026-elif-kerem",
-    "giftsCount": 3,
-    "rsvpsCount": 3,
-    "sha256": "11925b44d999e64945d2c3789d598d1596f009750ab5f29be301cba51cc4f49a",
-    "fileSize": 11107,
-    "backupFile": "taki_backup_2026-10-07T06-19-56-046Z.json",
-    "latestBackupFile": "taki_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-07T06:19:56.047Z",
-    "app": "Dijital Takı & Davetiye Platformu",
-    "eventId": "dugun-2026-elif-kerem",
-    "giftsCount": 3,
-    "rsvpsCount": 3,
-    "sha256": "11925b44d999e64945d2c3789d598d1596f009750ab5f29be301cba51cc4f49a",
-    "fileSize": 11107,
-    "backupFile": "taki_backup_2026-10-07T06-19-56-046Z.json",
-    "latestBackupFile": "taki_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-07T06:20:20.781Z",
-    "app": "Dijital Takı & Davetiye Platformu",
-    "eventId": "dugun-2026-elif-kerem",
-    "giftsCount": 3,
-    "rsvpsCount": 3,
-    "sha256": "9f7d668b7803e921da844e1d4acc731d44abb8c32f81f85110c3b0aed48e0ab6",
-    "fileSize": 11107,
-    "backupFile": "taki_backup_2026-10-07T06-20-20-781Z.json",
-    "latestBackupFile": "taki_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-07T06:21:48.463Z",
-    "app": "Dijital Takı & Davetiye Platformu",
-    "eventId": "dugun-2026-elif-kerem",
-    "giftsCount": 3,
-    "rsvpsCount": 3,
-    "sha256": "2213867f630392856c6772a9a6ccecef5b55e2ac9b706f7443adf523437978f9",
-    "fileSize": 11107,
-    "backupFile": "taki_backup_2026-10-07T06-21-48-462Z.json",
-    "latestBackupFile": "taki_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-07T06:21:48.657Z",
-    "app": "Dijital Takı & Davetiye Platformu",
-    "eventId": "dugun-2026-elif-kerem",
-    "giftsCount": 3,
-    "rsvpsCount": 3,
-    "sha256": "9c0eda10b88acc9bfe20c517bef73bd7e4c1556721bc00648174092949b46bab",
-    "fileSize": 11107,
-    "backupFile": "taki_backup_2026-10-07T06-21-48-656Z.json",
-    "latestBackupFile": "taki_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-07T06:21:48.659Z",
-    "app": "Dijital Takı & Davetiye Platformu",
-    "eventId": "dugun-2026-elif-kerem",
-    "giftsCount": 3,
-    "rsvpsCount": 3,
-    "sha256": "3288d50d20029e4773461ba13b65d68f592a205908f5543fb9a22639d562f9ca",
-    "fileSize": 11107,
-    "backupFile": "taki_backup_2026-10-07T06-21-48-659Z.json",
-    "latestBackupFile": "taki_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-07T06:21:48.660Z",
-    "app": "Dijital Takı & Davetiye Platformu",
-    "eventId": "dugun-2026-elif-kerem",
-    "giftsCount": 3,
-    "rsvpsCount": 3,
-    "sha256": "c596d3d8d579b76d673f128f9f612473be44c3cf6452196492a4f02aee77130d",
-    "fileSize": 11107,
-    "backupFile": "taki_backup_2026-10-07T06-21-48-660Z.json",
-    "latestBackupFile": "taki_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-07T06:21:48.661Z",
-    "app": "Dijital Takı & Davetiye Platformu",
-    "eventId": "dugun-2026-elif-kerem",
-    "giftsCount": 3,
-    "rsvpsCount": 3,
-    "sha256": "c596d3d8d579b76d673f128f9f612473be44c3cf6452196492a4f02aee77130d",
-    "fileSize": 11107,
-    "backupFile": "taki_backup_2026-10-07T06-21-48-660Z.json",
-    "latestBackupFile": "taki_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-07T06:21:54.235Z",
-    "app": "Dijital Takı & Davetiye Platformu",
-    "eventId": "dugun-2026-elif-kerem",
-    "giftsCount": 3,
-    "rsvpsCount": 3,
-    "sha256": "4195428ea96885b44c2a0bada0505c16a0628f1e9c154df80fb3827700c48821",
-    "fileSize": 11107,
-    "backupFile": "taki_backup_2026-10-07T06-21-54-234Z.json",
-    "latestBackupFile": "taki_latest_backup.json"
-  },
-  {
     "timestamp": "2026-10-07T06:22:40.355Z",
     "app": "Dijital Takı & Davetiye Platformu",
     "eventId": "dugun-2026-elif-kerem",
@@ -327,6 +195,138 @@
     "sha256": "008644cc6118269d38bebd29e523abf295f9a22601851b490ac06806beccea12",
     "fileSize": 11107,
     "backupFile": "taki_backup_2026-10-07T06-26-54-976Z.json",
+    "latestBackupFile": "taki_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-07T06:30:09.852Z",
+    "app": "Dijital Takı & Davetiye Platformu",
+    "eventId": "dugun-2026-elif-kerem",
+    "giftsCount": 3,
+    "rsvpsCount": 3,
+    "sha256": "ab72f704f3b9e419a5f635b535ba229a278b8250a976b9e45b2678413356d868",
+    "fileSize": 11107,
+    "backupFile": "taki_backup_2026-10-07T06-30-09-851Z.json",
+    "latestBackupFile": "taki_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-07T06:30:10.039Z",
+    "app": "Dijital Takı & Davetiye Platformu",
+    "eventId": "dugun-2026-elif-kerem",
+    "giftsCount": 3,
+    "rsvpsCount": 3,
+    "sha256": "39eb67eabcf12af1fec72952a26aee7517d61864f4989151e4c417d1fa8e27d5",
+    "fileSize": 11107,
+    "backupFile": "taki_backup_2026-10-07T06-30-10-038Z.json",
+    "latestBackupFile": "taki_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-07T06:30:10.040Z",
+    "app": "Dijital Takı & Davetiye Platformu",
+    "eventId": "dugun-2026-elif-kerem",
+    "giftsCount": 3,
+    "rsvpsCount": 3,
+    "sha256": "faa5a82a954ecd759c1534168abce7684c73ce2df73c7399556e24ea1516020b",
+    "fileSize": 11107,
+    "backupFile": "taki_backup_2026-10-07T06-30-10-040Z.json",
+    "latestBackupFile": "taki_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-07T06:30:10.041Z",
+    "app": "Dijital Takı & Davetiye Platformu",
+    "eventId": "dugun-2026-elif-kerem",
+    "giftsCount": 3,
+    "rsvpsCount": 3,
+    "sha256": "faa5a82a954ecd759c1534168abce7684c73ce2df73c7399556e24ea1516020b",
+    "fileSize": 11107,
+    "backupFile": "taki_backup_2026-10-07T06-30-10-041Z.json",
+    "latestBackupFile": "taki_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-07T06:30:10.041Z",
+    "app": "Dijital Takı & Davetiye Platformu",
+    "eventId": "dugun-2026-elif-kerem",
+    "giftsCount": 3,
+    "rsvpsCount": 3,
+    "sha256": "15e137cb69e146348e0798433f8b22b27518a23f6e9a623838248c14d73badd0",
+    "fileSize": 11107,
+    "backupFile": "taki_backup_2026-10-07T06-30-10-041Z.json",
+    "latestBackupFile": "taki_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-07T06:32:15.482Z",
+    "app": "Dijital Takı & Davetiye Platformu",
+    "eventId": "dugun-2026-elif-kerem",
+    "giftsCount": 3,
+    "rsvpsCount": 3,
+    "sha256": "4d6e50b2614524888ec89dc8d9f41031df6d40e127f18b51d950f680128e5816",
+    "fileSize": 11107,
+    "backupFile": "taki_backup_2026-10-07T06-32-15-482Z.json",
+    "latestBackupFile": "taki_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-07T06:32:15.665Z",
+    "app": "Dijital Takı & Davetiye Platformu",
+    "eventId": "dugun-2026-elif-kerem",
+    "giftsCount": 3,
+    "rsvpsCount": 3,
+    "sha256": "4796e8f725d2c81a550739c06873e318228a9e176172551c4062e2d273d7c265",
+    "fileSize": 11107,
+    "backupFile": "taki_backup_2026-10-07T06-32-15-664Z.json",
+    "latestBackupFile": "taki_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-07T06:32:15.666Z",
+    "app": "Dijital Takı & Davetiye Platformu",
+    "eventId": "dugun-2026-elif-kerem",
+    "giftsCount": 3,
+    "rsvpsCount": 3,
+    "sha256": "7dbe8cee53b0859f18b1110affc99c37853ae3127469d51aab5077afd685fa02",
+    "fileSize": 11107,
+    "backupFile": "taki_backup_2026-10-07T06-32-15-666Z.json",
+    "latestBackupFile": "taki_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-07T06:32:15.667Z",
+    "app": "Dijital Takı & Davetiye Platformu",
+    "eventId": "dugun-2026-elif-kerem",
+    "giftsCount": 3,
+    "rsvpsCount": 3,
+    "sha256": "248985c050616da0b931809a432fd7ba31301d04d2ad2dab03eb985ecb037c39",
+    "fileSize": 11107,
+    "backupFile": "taki_backup_2026-10-07T06-32-15-667Z.json",
+    "latestBackupFile": "taki_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-07T06:32:15.667Z",
+    "app": "Dijital Takı & Davetiye Platformu",
+    "eventId": "dugun-2026-elif-kerem",
+    "giftsCount": 3,
+    "rsvpsCount": 3,
+    "sha256": "248985c050616da0b931809a432fd7ba31301d04d2ad2dab03eb985ecb037c39",
+    "fileSize": 11107,
+    "backupFile": "taki_backup_2026-10-07T06-32-15-667Z.json",
+    "latestBackupFile": "taki_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-07T06:32:19.516Z",
+    "app": "Dijital Takı & Davetiye Platformu",
+    "eventId": "dugun-2026-elif-kerem",
+    "giftsCount": 3,
+    "rsvpsCount": 3,
+    "sha256": "f4d7c51e572b7a3ebfd1e2266629d4dc88369ff932bf810a347d2eb14fdd4ada",
+    "fileSize": 11107,
+    "backupFile": "taki_backup_2026-10-07T06-32-19-516Z.json",
+    "latestBackupFile": "taki_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-07T06:33:34.733Z",
+    "app": "Dijital Takı & Davetiye Platformu",
+    "eventId": "dugun-2026-elif-kerem",
+    "giftsCount": 3,
+    "rsvpsCount": 3,
+    "sha256": "c04edd30593f41b88e2dcee8dedb1e4fd40b2ddd349779aa3268b8c99cb75b73",
+    "fileSize": 11107,
+    "backupFile": "taki_backup_2026-10-07T06-33-34-733Z.json",
     "latestBackupFile": "taki_latest_backup.json"
   }
 ]

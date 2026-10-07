@@ -83,5 +83,22 @@ Kullanıcının "online takı takılabilen bir web sitesi yapar mısın aynı an
   - `tests/security.test.js` ve `tests/site.test.js` dahil olmak üzere 45 testin tamamı (%100) başarıyla geçti (`node --test tests/*.test.js`).
   - GitHub (`origin/main`) deposuna pushlandı, Vercel canlı dağıtımı güncellendi.
 
+---
+
+### [2026-10-07 09:32] - Kriptografik Token Yaşam Döngüsü, HMAC-SHA256 İmza & Kara Liste İptali (Kural 21 Tam Uyum)
+- **Görev ve Amaç**: Kullanıcının "login koyduğun anda her türlü projede captcha aransın mdye yaz bunu. Güvenlik önlemlerini arttırsın login olduğu anda gereklilikleri sağlasın. tokenleri düzgünce yönetsin" talimatı ve Kural 21 uyarınca kısa ömürlü, HMAC-SHA256 ile imzalanan erişim tokenları, tahrifat önleme, zaman aşımı kontrolü, oturum kapatmada anında kara liste (token revocation blacklist) ve güvenli in-memory saklama standartları entegre edildi.
+- **Teknik Kararlar & Mimari**:
+  1. **`src/securityService.js` Kriptografik Token Motoru**:
+     - `signAuthToken(payload, secret, expiresInMs)`: Web Crypto API HMAC-SHA256 (`crypto.subtle.sign`) ile başlık, yetki talepleri (claims), `jti` ve `exp` içeren 3 parçalı güvenli JWT-uyumlu imzalı token üretimi.
+     - `verifyAuthToken(token, secret)`: Sabit süreli imza doğrulaması (`timingSafeEqual`), veri tahrifatı yakalama (`TOKEN_TAMPER_DETECTED`), zaman aşımı kontrolü ve kara liste sorgusu.
+     - `revokeToken(token, reason)`: Çıkış anında token ve `jti` değerini `revokedTokensBlacklist` yapısına ekleyerek tek kullanımlık/iptal edilmiş tokenların tekrar kullanımını engelleyen mekanizma.
+     - `authenticateAdmin`: Başarılı girişte oturum kaydının yanı sıra `accessToken` döndürür.
+  2. **Otomatik Testler (`tests/security.test.js`)**:
+     - Kriptografik HMAC-SHA256 imza doğrulama, tahrif edilmiş imza reddi, süresi dolmuş token reddi, çıkışta kara liste iptali ve hatalı token formatı senaryoları için 5 yeni otomatik birim testi eklendi.
+     - Toplam 50/50 test (%100) başarıyla geçti (`node --test tests/*.test.js`).
+  3. **Linting ve Dağıtım**:
+     - Statik analiz sıfır hata ile tamamlandı (`node scripts/lintCheck.js`).
+     - `npm run build` ile `public/` derleme çıktıları eşitlendi.
+
 
 

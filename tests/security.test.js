@@ -23,6 +23,10 @@ import {
   authenticateAdmin,
   validateSession,
   terminateSession,
+  signAuthToken,
+  verifyAuthToken,
+  revokeToken,
+  isTokenRevoked,
   logSecurityEvent,
   getSecurityAuditLogs,
   resetSecurityState,
@@ -272,6 +276,78 @@ describe('Enterprise Security & Authentication Engine Tests', () => {
       assert.ok(Array.isArray(auditData.logs));
       assert.ok(auditData.logs.some(l => l.event === 'AUTH_SUCCESS'));
       assert.ok(auditData.logs.some(l => l.event === 'SECURITY_TEST_PROBE'));
+    });
+  });
+
+  describe('9. Cryptographic Token Lifecycle & Revocation Blacklist (Rule 21)', () => {
+    it('should issue signed HMAC-SHA256 access tokens and verify claims accurately', async () => {
+      const challenge = generateCaptchaChallenge(5);
+      const captchaAnswer = challenge.charsMetadata.map(c => c.char).join('');
+      const auth = await authenticateAdmin({
+        email: DEFAULT_ADMIN_EMAIL,
+        password: 'Dugun2026!',
+        captchaToken: challenge.token,
+        captchaInput: captchaAnswer,
+        honeypot: '',
+        clientKey: 'token-lifecycle-test'
+      });
+
+      assert.strictEqual(auth.success, true);
+      assert.ok(auth.accessToken, 'Access token must be present');
+      assert.strictEqual(auth.accessToken.split('.').length, 3, 'Must be a 3-part signed token');
+
+      // Verify the signed token
+      const verification = await verifyAuthToken(auth.accessToken);
+      assert.strictEqual(verification.valid, true);
+      assert.strictEqual(verification.payload.sub, DEFAULT_ADMIN_EMAIL);
+      assert.strictEqual(verification.payload.role, 'ADMIN');
+      assert.ok(verification.payload.exp > Date.now(), 'Token exp must be in the future');
+      assert.ok(verification.payload.jti, 'Token must contain unique jti');
+    });
+
+    it('should reject tampered token signatures and raise critical security event', async () => {
+      const validToken = await signAuthToken({ sub: 'user@test.com', role: 'ADMIN' });
+      const parts = validToken.split('.');
+
+      // Tamper signature by changing last character
+      const tamperedSig = parts[2].slice(0, -1) + (parts[2].endsWith('a') ? 'b' : 'a');
+      const tamperedToken = `${parts[0]}.${parts[1]}.${tamperedSig}`;
+
+      const result = await verifyAuthToken(tamperedToken);
+      assert.strictEqual(result.valid, false);
+      assert.ok(result.error.includes('veri tahrifatı') || result.error.includes('imza'));
+    });
+
+    it('should reject expired tokens automatically', async () => {
+      // Create a token expired 10 seconds ago
+      const expiredToken = await signAuthToken({ sub: 'test@expire.com' }, undefined, -10000);
+      const result = await verifyAuthToken(expiredToken);
+
+      assert.strictEqual(result.valid, false);
+      assert.ok(result.error.includes('süresi dolmuş'));
+    });
+
+    it('should enforce token revocation and permanent blacklist upon logout', async () => {
+      const token = await signAuthToken({ sub: 'logout@test.com', role: 'ADMIN' });
+      const beforeRevoke = await verifyAuthToken(token);
+      assert.strictEqual(beforeRevoke.valid, true);
+
+      // Perform revocation (logout)
+      const revoked = revokeToken(token, 'USER_REQUESTED_LOGOUT');
+      assert.strictEqual(revoked, true);
+      assert.strictEqual(isTokenRevoked(token), true);
+
+      // Subsequent verification must fail
+      const afterRevoke = await verifyAuthToken(token);
+      assert.strictEqual(afterRevoke.valid, false);
+      assert.ok(afterRevoke.error.includes('iptal edilmiş') || afterRevoke.error.includes('kara listede'));
+    });
+
+    it('should reject malformed or non-string tokens gracefully without throwing', async () => {
+      assert.strictEqual((await verifyAuthToken(null)).valid, false);
+      assert.strictEqual((await verifyAuthToken('')).valid, false);
+      assert.strictEqual((await verifyAuthToken('invalid.token')).valid, false);
+      assert.strictEqual((await verifyAuthToken('a.b.c')).valid, false);
     });
   });
 });
