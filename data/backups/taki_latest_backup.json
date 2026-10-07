@@ -1,12 +1,12 @@
 {
   "version": "1.0.0",
   "app": "Dijital Takı & Davetiye Platformu",
-  "timestamp": "2026-10-07T06:22:50.635Z",
+  "timestamp": "2026-10-07T06:26:54.976Z",
   "metadata": {
     "project": "dijital-taki-davetiye",
     "standard": "Rule 17 Autonomous Backup Standard",
     "author": "11hopem <umutocgdr@gmail.com>",
-    "backupId": "taki-backup-1791354170636"
+    "backupId": "taki-backup-1791354414976"
   },
   "data": {
     "event": {

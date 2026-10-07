@@ -101,5 +101,36 @@ describe('Site DOM, Branding, SEO & Legal Compliance Tests', () => {
     const vercelConfig = JSON.parse(fs.readFileSync(path.join(rootDir, 'vercel.json'), 'utf-8'));
     assert.strictEqual(vercelConfig.name, 'dijital-taki-davetiye');
     assert.ok(vercelConfig.headers.length > 0, 'Security headers must be present');
+    const headerKeys = vercelConfig.headers[0].headers.map(h => h.key);
+    assert.ok(headerKeys.includes('Content-Security-Policy'), 'CSP header must be present in vercel.json');
+    assert.ok(headerKeys.includes('Strict-Transport-Security'), 'HSTS header must be present in vercel.json');
+  });
+
+  it('should feature enterprise security, login modal, visual CAPTCHA, honeypots and CSP headers', () => {
+    // Navigation items
+    assert.ok(indexHtml.includes('id="navLoginBtn"'), 'Login button must exist in navbar');
+    assert.ok(indexHtml.includes('id="navAdminDashboardBtn"'), 'Admin dashboard button must exist');
+
+    // Login modal and CAPTCHA
+    assert.ok(indexHtml.includes('id="loginModal"'), 'Login modal must exist');
+    assert.ok(indexHtml.includes('id="adminLoginForm"'), 'Login form must exist');
+    assert.ok(indexHtml.includes('id="loginCaptchaCanvas"'), 'Canvas CAPTCHA must exist');
+    assert.ok(indexHtml.includes('id="captchaRefreshBtn"'), 'CAPTCHA refresh button must exist');
+    assert.ok(indexHtml.includes('id="captchaInput"'), 'CAPTCHA input must exist');
+
+    // Honeypot anti-bot traps
+    assert.ok(indexHtml.includes('id="loginHoneypot"'), 'Login honeypot trap must exist');
+    assert.ok(indexHtml.includes('id="rsvpHoneypot"'), 'RSVP honeypot trap must exist');
+    assert.ok(indexHtml.includes('id="takiHoneypot"'), 'Takı gifting honeypot trap must exist');
+
+    // Admin dashboard & audit logs
+    assert.ok(indexHtml.includes('id="adminDashboardModal"'), 'Admin dashboard modal must exist');
+    assert.ok(indexHtml.includes('id="adminVaultTable"'), 'Admin vault table must exist');
+    assert.ok(indexHtml.includes('id="adminRsvpTable"'), 'Admin RSVP table must exist');
+    assert.ok(indexHtml.includes('id="adminAuditTable"'), 'Admin audit log table must exist');
+    assert.ok(indexHtml.includes('id="adminExportBackupBtn"'), 'Secure backup export button must exist');
+
+    // CSP meta tag
+    assert.ok(indexHtml.includes('http-equiv="Content-Security-Policy"'), 'CSP meta tag must exist in HTML head');
   });
 });

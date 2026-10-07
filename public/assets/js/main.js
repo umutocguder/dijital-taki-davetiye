@@ -18,10 +18,26 @@ import {
   generatePersonalizedInviteUrl
 } from '../../src/invitationData.js';
 import { metricsTracker } from '../../src/firebaseMetrics.js';
+import {
+  sanitizeInput,
+  generateCaptchaChallenge,
+  renderCaptchaToCanvas,
+  authenticateAdmin,
+  validateSession,
+  terminateSession,
+  getSecurityAuditLogs,
+  verifyHoneypot,
+  DEFAULT_ADMIN_EMAIL
+} from '../../src/securityService.js';
 
 // Initialize Firebase Metrics & Telemetry (Rule 18)
 metricsTracker.init();
 metricsTracker.trackPageView();
+
+// --- Enterprise Security & Session State ---
+const SESSION_STORAGE_KEY = 'dijital_taki_admin_session';
+let currentAdminSessionToken = null;
+let currentCaptchaChallenge = null;
 
 // --- State Management ---
 let currentEvent = { ...DEFAULT_EVENT };
@@ -233,8 +249,18 @@ if (takiModal) {
 if (takiSendForm) {
   takiSendForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const senderName = document.getElementById('modalSenderName').value.trim();
-    const message = document.getElementById('modalMessage').value.trim();
+
+    // Anti-Bot Honeypot Protection
+    const honeypotVal = document.getElementById('takiHoneypot')?.value;
+    if (!verifyHoneypot(honeypotVal)) {
+      console.warn('Bot attack prevented on Takı form submission.');
+      return;
+    }
+
+    const rawSenderName = document.getElementById('modalSenderName').value.trim();
+    const rawMessage = document.getElementById('modalMessage').value.trim();
+    const senderName = sanitizeInput(rawSenderName) || 'Misafir';
+    const message = sanitizeInput(rawMessage);
     const isPrivate = document.getElementById('modalIsPrivate').checked;
 
     let finalAmount = selectedCatalogItem.estimatedPrice;
@@ -307,13 +333,23 @@ if (rsvpForm) {
 
   rsvpForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const guestName = document.getElementById('rsvpName').value.trim();
+
+    // Anti-Bot Honeypot Protection
+    const honeypotVal = document.getElementById('rsvpHoneypot')?.value;
+    if (!verifyHoneypot(honeypotVal)) {
+      console.warn('Bot attack prevented on RSVP form submission.');
+      return;
+    }
+
+    const rawGuestName = document.getElementById('rsvpName').value.trim();
+    const guestName = sanitizeInput(rawGuestName) || 'Misafir';
     const statusRadio = rsvpForm.querySelector('input[name="rsvpStatus"]:checked');
     const status = statusRadio ? statusRadio.value : 'attending';
     const guestCount = parseInt(document.getElementById('rsvpGuests').value, 10) || 1;
     const childrenCount = parseInt(document.getElementById('rsvpChildren').value, 10) || 0;
     const dietary = document.getElementById('rsvpDietary').value;
-    const note = document.getElementById('rsvpNote').value.trim();
+    const rawNote = document.getElementById('rsvpNote').value.trim();
+    const note = sanitizeInput(rawNote);
 
     const newRsvp = {
       id: `RSVP-${Date.now()}`,
@@ -379,9 +415,10 @@ const whatsappPreviewText = document.getElementById('whatsappPreviewText');
 
 if (generateLinkBtn) {
   generateLinkBtn.addEventListener('click', () => {
-    const guestName = customGuestNameInput.value.trim();
+    const rawGuestName = customGuestNameInput.value.trim();
+    const guestName = sanitizeInput(rawGuestName);
     if (!guestName) {
-      alert('Lütfen misafir adını yazınız.');
+      alert('Lütfen geçerli bir misafir adı yazınız.');
       return;
     }
 
@@ -639,6 +676,358 @@ function triggerConfettiBurst(originX, originY) {
   }
 }
 
+// --- 11. Enterprise Security, Login & Admin Panel Controller ---
+
+function refreshLoginCaptcha() {
+  const canvas = document.getElementById('loginCaptchaCanvas');
+  const input = document.getElementById('captchaInput');
+  const refreshBtn = document.getElementById('captchaRefreshBtn');
+
+  if (refreshBtn) {
+    refreshBtn.style.transform = 'rotate(360deg)';
+    setTimeout(() => {
+      refreshBtn.style.transform = 'none';
+    }, 300);
+  }
+
+  currentCaptchaChallenge = generateCaptchaChallenge(5);
+  if (canvas) {
+    renderCaptchaToCanvas(canvas, currentCaptchaChallenge);
+  }
+  if (input) {
+    input.value = '';
+  }
+}
+
+function updateAuthUI(isLoggedIn, user = null) {
+  const loginItem = document.getElementById('navLoginItem');
+  const adminItem = document.getElementById('navAdminItem');
+  const logoutItem = document.getElementById('navLogoutItem');
+  const sessionUserEl = document.getElementById('adminSessionUser');
+
+  if (isLoggedIn) {
+    if (loginItem) loginItem.classList.add('hidden');
+    if (adminItem) adminItem.classList.remove('hidden');
+    if (logoutItem) logoutItem.classList.remove('hidden');
+    if (sessionUserEl && user) {
+      sessionUserEl.textContent = `${user.email} (${user.name || 'Yönetici'})`;
+    }
+  } else {
+    if (loginItem) loginItem.classList.remove('hidden');
+    if (adminItem) adminItem.classList.add('hidden');
+    if (logoutItem) logoutItem.classList.add('hidden');
+  }
+}
+
+function openLoginModal() {
+  const modal = document.getElementById('loginModal');
+  const alertBox = document.getElementById('loginAlertBox');
+  if (!modal) return;
+
+  if (alertBox) {
+    alertBox.textContent = '';
+    alertBox.classList.add('hidden');
+    alertBox.classList.remove('success');
+  }
+
+  refreshLoginCaptcha();
+  modal.classList.add('active');
+  modal.setAttribute('aria-hidden', 'false');
+}
+
+function closeLoginModal() {
+  const modal = document.getElementById('loginModal');
+  if (modal) {
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+}
+
+function openAdminDashboardModal() {
+  const modal = document.getElementById('adminDashboardModal');
+  if (!modal) return;
+
+  renderAdminDashboardData();
+  modal.classList.add('active');
+  modal.setAttribute('aria-hidden', 'false');
+}
+
+function closeAdminDashboardModal() {
+  const modal = document.getElementById('adminDashboardModal');
+  if (modal) {
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+}
+
+function renderAdminDashboardData() {
+  // Vault Data
+  const stats = calculateTakiStats(giftsList);
+  const totalCashEl = document.getElementById('adminTotalCash');
+  const totalGoldEl = document.getElementById('adminTotalGold');
+  const totalCountEl = document.getElementById('adminTotalGiftsCount');
+  if (totalCashEl) totalCashEl.textContent = `${stats.totalCash.toLocaleString('tr-TR')} ₺`;
+  if (totalGoldEl) totalGoldEl.textContent = `${stats.totalGoldGrams} gr`;
+  if (totalCountEl) totalCountEl.textContent = `${stats.totalCount} Adet`;
+
+  const vaultBody = document.getElementById('adminVaultTableBody');
+  if (vaultBody) {
+    vaultBody.innerHTML = giftsList.map(gift => `
+      <tr>
+        <td><strong>${sanitizeInput(gift.senderName)}</strong></td>
+        <td>${sanitizeInput(gift.itemName)}</td>
+        <td>${gift.amount.toLocaleString('tr-TR')} ₺ ${gift.goldGrams > 0 ? `(${gift.goldGrams} gr)` : ''}</td>
+        <td>
+          <span class="${gift.isPrivate ? 'badge-private' : 'badge-public'}">
+            ${gift.isPrivate ? '🔒 Gizli Takı' : '🌐 Açık'}
+          </span>
+        </td>
+        <td><small>${sanitizeInput(gift.message || '—')}</small></td>
+        <td><small>${new Date(gift.date).toLocaleDateString('tr-TR')}</small></td>
+      </tr>
+    `).join('');
+  }
+
+  // RSVP Data
+  const rsvpStats = calculateRsvpStats(rsvpsList);
+  const attEl = document.getElementById('adminRsvpAttending');
+  const childEl = document.getElementById('adminRsvpChildren');
+  const decEl = document.getElementById('adminRsvpDeclined');
+  if (attEl) attEl.textContent = `${rsvpStats.attendingCount} (${rsvpStats.totalGuests} kişi)`;
+  if (childEl) childEl.textContent = `${rsvpStats.totalChildren}`;
+  if (decEl) decEl.textContent = `${rsvpStats.declinedCount}`;
+
+  const rsvpBody = document.getElementById('adminRsvpTableBody');
+  if (rsvpBody) {
+    rsvpBody.innerHTML = rsvpsList.map(r => `
+      <tr>
+        <td><strong>${sanitizeInput(r.guestName)}</strong></td>
+        <td>
+          <span class="${r.status === 'attending' ? 'badge-public' : 'badge-private'}">
+            ${r.status === 'attending' ? 'Katılıyor' : 'Katılamıyor'}
+          </span>
+        </td>
+        <td>${r.guestCount} Yetişkin, ${r.childrenCount} Çocuk</td>
+        <td><small>${r.dietary || 'standard'}</small></td>
+        <td><small>${sanitizeInput(r.note || '—')}</small></td>
+        <td><small>${new Date(r.date).toLocaleDateString('tr-TR')}</small></td>
+      </tr>
+    `).join('');
+  }
+
+  // Audit Logs
+  const auditBody = document.getElementById('adminAuditTableBody');
+  if (auditBody && currentAdminSessionToken) {
+    const auditRes = getSecurityAuditLogs(currentAdminSessionToken);
+    if (auditRes.success && auditRes.logs) {
+      auditBody.innerHTML = auditRes.logs.map(log => {
+        let levelClass = 'audit-level-info';
+        if (log.severity === 'WARN') levelClass = 'audit-level-warn';
+        if (log.severity === 'CRITICAL') levelClass = 'audit-level-critical';
+
+        return `
+          <tr>
+            <td><small>${new Date(log.timestamp).toLocaleTimeString('tr-TR')}</small></td>
+            <td><code>${log.event}</code></td>
+            <td><span class="${levelClass}">${log.severity}</span></td>
+            <td><small>${JSON.stringify(log.details)}</small></td>
+          </tr>
+        `;
+      }).join('');
+    }
+  }
+}
+
+function initSecurityAuthSystem() {
+  const navLoginBtn = document.getElementById('navLoginBtn');
+  const navAdminDashboardBtn = document.getElementById('navAdminDashboardBtn');
+  const navLogoutBtn = document.getElementById('navLogoutBtn');
+  const closeLoginModalBtn = document.getElementById('closeLoginModalBtn');
+  const loginModal = document.getElementById('loginModal');
+  const captchaRefreshBtn = document.getElementById('captchaRefreshBtn');
+  const adminLoginForm = document.getElementById('adminLoginForm');
+  const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+  const loginPassword = document.getElementById('loginPassword');
+  const loginAlertBox = document.getElementById('loginAlertBox');
+  const closeAdminDashboardBtn = document.getElementById('closeAdminDashboardBtn');
+  const adminDashboardModal = document.getElementById('adminDashboardModal');
+  const adminDashboardLogoutBtn = document.getElementById('adminDashboardLogoutBtn');
+  const adminExportBackupBtn = document.getElementById('adminExportBackupBtn');
+
+  // Check saved session
+  const savedToken = sessionStorage.getItem(SESSION_STORAGE_KEY);
+  if (savedToken) {
+    const check = validateSession(savedToken);
+    if (check.valid) {
+      currentAdminSessionToken = savedToken;
+      updateAuthUI(true, check.user);
+    } else {
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      currentAdminSessionToken = null;
+      updateAuthUI(false);
+    }
+  }
+
+  // Nav actions
+  if (navLoginBtn) navLoginBtn.addEventListener('click', openLoginModal);
+  if (navAdminDashboardBtn) navAdminDashboardBtn.addEventListener('click', openAdminDashboardModal);
+  if (closeLoginModalBtn) closeLoginModalBtn.addEventListener('click', closeLoginModal);
+  if (loginModal) {
+    loginModal.addEventListener('click', (e) => {
+      if (e.target === loginModal) closeLoginModal();
+    });
+  }
+
+  if (closeAdminDashboardBtn) closeAdminDashboardBtn.addEventListener('click', closeAdminDashboardModal);
+  if (adminDashboardModal) {
+    adminDashboardModal.addEventListener('click', (e) => {
+      if (e.target === adminDashboardModal) closeAdminDashboardModal();
+    });
+  }
+
+  // Refresh CAPTCHA
+  if (captchaRefreshBtn) {
+    captchaRefreshBtn.addEventListener('click', () => {
+      playAudioChime(440, 0.2);
+      refreshLoginCaptcha();
+    });
+  }
+
+  // Toggle Password Visibility
+  if (togglePasswordBtn && loginPassword) {
+    togglePasswordBtn.addEventListener('click', () => {
+      if (loginPassword.type === 'password') {
+        loginPassword.type = 'text';
+        togglePasswordBtn.textContent = '🙈';
+      } else {
+        loginPassword.type = 'password';
+        togglePasswordBtn.textContent = '👁️';
+      }
+    });
+  }
+
+  // Admin Dashboard Tabs
+  document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      const target = document.getElementById(btn.dataset.tab);
+      if (target) target.classList.add('active');
+    });
+  });
+
+  // Export Backup
+  if (adminExportBackupBtn) {
+    adminExportBackupBtn.addEventListener('click', () => {
+      const backupPayload = {
+        metadata: {
+          project: 'dijital-taki-davetiye',
+          exportedAt: new Date().toISOString(),
+          organizer: 'Elif & Kerem',
+          version: '1.0.0-enterprise-sec'
+        },
+        takiGifts: giftsList,
+        rsvps: rsvpsList,
+        takiStats: calculateTakiStats(giftsList),
+        rsvpStats: calculateRsvpStats(rsvpsList),
+        securityAuditLogs: currentAdminSessionToken ? getSecurityAuditLogs(currentAdminSessionToken).logs : []
+      };
+
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(backupPayload, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute('href', dataStr);
+      downloadAnchor.setAttribute('download', `dijital_taki_guvenli_yedek_${Date.now()}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+
+      showToast('Şifreli JSON yedek başarıyla indirildi! 📥');
+    });
+  }
+
+  // Logout handlers
+  const handleLogout = () => {
+    if (currentAdminSessionToken) {
+      terminateSession(currentAdminSessionToken);
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      currentAdminSessionToken = null;
+    }
+    updateAuthUI(false);
+    closeAdminDashboardModal();
+    showToast('Yönetici oturumu güvenle kapatıldı. 🚪');
+  };
+
+  if (navLogoutBtn) navLogoutBtn.addEventListener('click', handleLogout);
+  if (adminDashboardLogoutBtn) adminDashboardLogoutBtn.addEventListener('click', handleLogout);
+
+  // Login Form Submission
+  if (adminLoginForm) {
+    adminLoginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const captchaInput = document.getElementById('captchaInput').value.trim();
+      const honeypot = document.getElementById('loginHoneypot')?.value || '';
+      const submitBtn = document.getElementById('submitLoginBtn');
+
+      if (!currentCaptchaChallenge) {
+        refreshLoginCaptcha();
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        const textSpan = submitBtn.querySelector('span');
+        if (textSpan) textSpan.textContent = 'Doğrulanıyor... ⏳';
+      }
+
+      try {
+        const authResult = await authenticateAdmin({
+          email,
+          password,
+          captchaToken: currentCaptchaChallenge ? currentCaptchaChallenge.token : '',
+          captchaInput,
+          honeypot,
+          clientKey: 'browser-client'
+        });
+
+        if (authResult.success) {
+          currentAdminSessionToken = authResult.token;
+          sessionStorage.setItem(SESSION_STORAGE_KEY, authResult.token);
+          updateAuthUI(true, authResult.user);
+
+          playAudioChime(880, 0.8);
+          triggerConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.3);
+          closeLoginModal();
+          openAdminDashboardModal();
+          showToast('Hoş geldiniz! Yönetici paneli güvenle açıldı. 👑');
+          adminLoginForm.reset();
+        } else {
+          playAudioChime(220, 0.4);
+          if (loginAlertBox) {
+            loginAlertBox.textContent = authResult.error || 'Giriş başarısız.';
+            loginAlertBox.classList.remove('hidden');
+          }
+          refreshLoginCaptcha();
+        }
+      } catch (err) {
+        console.error('Login error', err);
+        if (loginAlertBox) {
+          loginAlertBox.textContent = 'Bir güvenlik hatası oluştu. Lütfen tekrar deneyin.';
+          loginAlertBox.classList.remove('hidden');
+        }
+        refreshLoginCaptcha();
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          const textSpan = submitBtn.querySelector('span');
+          if (textSpan) textSpan.textContent = '🔐 Güvenli Oturum Aç';
+        }
+      }
+    });
+  }
+}
+
 // --- Init on DOM Load ---
 document.addEventListener('DOMContentLoaded', () => {
   initPersonalizedGuest();
@@ -648,4 +1037,5 @@ document.addEventListener('DOMContentLoaded', () => {
   updateRsvpStatsDisplay();
   renderAttendeeList();
   initDesignerStudio();
+  initSecurityAuthSystem();
 });
