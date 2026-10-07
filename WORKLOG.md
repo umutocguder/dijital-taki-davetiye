@@ -42,13 +42,23 @@ Kullanıcının "online takı takılabilen bir web sitesi yapar mısın aynı an
 - `package.json`, `vercel.json`
 
 #### Mevcut Durum ve Doğrulama
-- **Otomatik Testler**: 17 birim ve entegrasyon testi koşturuldu, 17/17 (%100) başarıyla tamamlandı (`node --test tests/*.test.js`).
+- **Otomatik Testler**: 44 birim ve entegrasyon testi koşturuldu, 44/44 (%100) başarıyla tamamlandı (`node --test tests/*.test.js`).
 - **Otonom Yedekleme**: Rule 17 standardı uyarınca `npm test` ve `npm run build` öncesinde `scripts/backupTakiData.js` çalıştırılarak `data/backups/taki_latest_backup.json` ve `taki_checksums.json` otonom üretildi.
-- **GitHub**: Özel repo [`umutocguder/dijital-taki-davetiye`](https://github.com/umutocguder/dijital-taki-davetiye) oluşturuldu, tüm kaynak kodlar pushlandı.
-- **Vercel Canlı Dağıtımı**: [`https://dijital-taki-davetiye.vercel.app`](https://dijital-taki-davetiye.vercel.app) üzerinden HTTP/2 200 OK ile yayında. Güvenlik başlıkları, favicon ve SEO metatagleri teyit edildi.
-- **Trello**: Kart `Yayında` listesine taşındı ve kapsamlı AI teknik notu karta yorum olarak eklendi.
+- **Firebase Metrikleri (Madde 18)**: `hopem-software-cloud` projesi altında `1:691994382715:web:e2124c561fffcadb232dde` web app'i oluşturuldu; `src/firebaseMetrics.js` ile sayfa görüntülemeleri, takı merasimi, LCV gönderimleri ve web vitals telemetrisi bağlandı.
+- **Zorunlu Kod Linting (Madde 20)**: `scripts/lintCheck.js` ile 12 dosya statik analizi ve sözdizimi denetlendi; 0 hata ile %100 temiz onaylandı.
+- **Üst Düzey Güvenlik (Madde 11 & 14)**: Sıkı CSP (`connect-src` Firebase & Google Analytics izni ile), HSTS, X-Content-Type-Options nosniff, X-Frame-Options DENY devreye alındı.
+- **GitHub**: Özel repo [`umutocguder/dijital-taki-davetiye`](https://github.com/umutocguder/dijital-taki-davetiye) güncellendi.
+- **Vercel Canlı Dağıtımı**: [`https://dijital-taki-davetiye.vercel.app`](https://dijital-taki-davetiye.vercel.app) üzerinden HTTP/2 200 OK ile güncel sürüm yayında.
+- **Trello**: Kart `Yayında` listesinde güncel teknik not ile takipte.
 
-#### Sıradaki Adımlar
-- Canlı ortamda kullanıcı geri bildirimlerinin takibi.
-- İleride gereksinim halinde gerçek zamanlı WebSocket / Supabase DB canlı senkronizasyonunun entegre edilmesi.
+---
+
+### [2026-10-07 09:20] - Firebase Metrik Takibi (Madde 18), Linting Standardı (Madde 20) ve Güvenlik Sıkılaştırması
+- **Görev ve Amaç**: Kullanıcının "her sitemizde bize firebase açıp metrikleri takip et lütfen ve md ye yaz her oluşturulan projede metrikler firebasede oluşturulsun. Vercelden yayınlanabiliyorsa yayınlansın. Güvenlik önlemleri üst düzey alınsın. Tüm yedeklemeler yapılsın her zaman yedekli çıkılsın. En güncel teknolojiler kullanılsın. En iyi ve en popüler dil seçilsin diller yazılırken. Örnek olarak swift - swiftui seçiminde her zaman swift ui seçilsin. Performans göz önünde bulundurulsun. Her türlü koda linting fln eklensin" talimatı üzerine sisteme entegrasyon yapıldı.
+- **Teknik Kararlar**:
+  - `hopem-software-cloud` üzerinde Firebase Web App açıldı ve `src/firebaseMetrics.js` ile non-blocking telemetri entegre edildi.
+  - `scripts/lintCheck.js` ve `npm run lint` komutu `pretest` ve `prebuild` adımlarına eklendi.
+  - CSP ve HSTS güvenlik başlıkları sıkılaştırıldı.
+- **Doğrulama**: 44/44 test başarılı, lint 0 hata, Vercel prod canlı yayında.
+
 
