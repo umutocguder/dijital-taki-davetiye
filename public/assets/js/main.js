@@ -17,6 +17,11 @@ import {
   calculateRsvpStats,
   generatePersonalizedInviteUrl
 } from '../../src/invitationData.js';
+import { metricsTracker } from '../../src/firebaseMetrics.js';
+
+// Initialize Firebase Metrics & Telemetry (Rule 18)
+metricsTracker.init();
+metricsTracker.trackPageView();
 
 // --- State Management ---
 let currentEvent = { ...DEFAULT_EVENT };
@@ -85,6 +90,7 @@ if (waxSealBtn && envelopeCard) {
     envelopeCard.classList.add('opened');
     playAudioChime(659.25, 1.2); // Melodic opening chord E5
     triggerConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.4);
+    metricsTracker.trackWaxSealOpened();
   });
 }
 
@@ -203,6 +209,11 @@ function openTakiModal(itemId) {
 
   takiModal.classList.add('active');
   takiModal.setAttribute('aria-hidden', 'false');
+  metricsTracker.trackTakiCatalogSelected(
+    selectedCatalogItem.id,
+    selectedCatalogItem.name,
+    selectedCatalogItem.estimatedPrice
+  );
 }
 
 function closeTakiModal() {
@@ -251,6 +262,15 @@ if (takiSendForm) {
     renderGiftsStream();
     closeTakiModal();
     takiSendForm.reset();
+
+    // Firebase Telemetry event (Rule 18)
+    metricsTracker.trackTakiGiftSent(
+      selectedCatalogItem.id,
+      selectedCatalogItem.name,
+      finalAmount,
+      isPrivate,
+      !!message
+    );
 
     playAudioChime(784, 1.0); // celebration tone
     triggerConfettiBurst(window.innerWidth / 2, window.innerHeight / 2);
