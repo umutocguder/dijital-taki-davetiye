@@ -54,11 +54,34 @@ Kullanıcının "online takı takılabilen bir web sitesi yapar mısın aynı an
 ---
 
 ### [2026-10-07 09:20] - Firebase Metrik Takibi (Madde 18), Linting Standardı (Madde 20) ve Güvenlik Sıkılaştırması
-- **Görev ve Amaç**: Kullanıcının "her sitemizde bize firebase açıp metrikleri takip et lütfen ve md ye yaz her oluşturulan projede metrikler firebasede oluşturulsun. Vercelden yayınlanabiliyorsa yayınlansın. Güvenlik önlemleri üst düzey alınsın. Tüm yedeklemeler yapılsın her zaman yedekli çıkılsın. En güncel teknolojiler kullanılsın. En iyi ve en popüler dil seçilsin diller yazılırken. Örnek olarak swift - swiftui seçiminde her zaman swift ui seçilsin. Performans göz önünde bulundurulsun. Her türlü koda linting fln eklensin" talimatı üzerine sisteme entegrasyon yapıldı.
-- **Teknik Kararlar**:
-  - `hopem-software-cloud` üzerinde Firebase Web App açıldı ve `src/firebaseMetrics.js` ile non-blocking telemetri entegre edildi.
-  - `scripts/lintCheck.js` ve `npm run lint` komutu `pretest` ve `prebuild` adımlarına eklendi.
-  - CSP ve HSTS güvenlik başlıkları sıkılaştırıldı.
-- **Doğrulama**: 44/44 test başarılı, lint 0 hata, Vercel prod canlı yayında.
+- **Görev ve Amaç**: Kullanıcının talimatı doğrultusunda Firebase metrik telemetrisi ve statik linting kancaları eklendi.
+- **Teknik Kararlar**: `hopem-software-cloud` üzerinde Firebase Web App açıldı, `src/firebaseMetrics.js` oluşturuldu, `scripts/lintCheck.js` ile Rule 20 sağlandı.
+
+---
+
+### [2026-10-07 09:27] - Üst Düzey Güvenlikli Yönetici Girişi, Görsel Canvas CAPTCHA, Honeypot Tuzakları ve Admin Paneli
+- **Görev ve Amaç**: Kullanıcının "login olma koyusun. Capthca gibi şeyler eklensin. Güvenlik önlemleri üst düzeyde olsun." talimatı doğrultusunda düğün organizatörü / çift için uçtan uca kurumsal güvenlikli oturum açma, bozulmalı görsel CAPTCHA motoru, anti-bot honeypot mekanizmaları, brute-force & hız sınırlama koruması ve çift yönetim paneli geliştirildi.
+- **Teknik Kararlar & Mimari**:
+  1. **`src/securityService.js` Modülü**:
+     - **Görsel Distortion CAPTCHA Motoru**: HTML5 Canvas üzerinde sinüzoidal eğrilik, gürültü çizgileri, noktalar ve rastgele rotasyonlu harfler çizen, tek kullanımlık (single-use) token ve 3 dakikalık TTL ile çalışan sıfır bağımlılıklı CAPTCHA sistemi.
+     - **Brute-Force & Hız Sınırlama (Rate Limiting)**: 5 başarısız denemeden sonra istemciyi 60 saniye boyunca kilitleyen ve geri sayım sunan koruma mekanizması.
+     - **Anti-Bot Honeypot Tuzakları**: Otomasyon botlarının form doldurma alışkanlığını yakalayan gizli tuzak alanları (`loginHoneypot`, `takiHoneypot`, `rsvpHoneypot`).
+     - **Salted SHA-256 Şifreleme**: Web Crypto API (`crypto.subtle.digest`) ile tuzlanmış parola doğrulaması ve timing attack önleme (`timingSafeEqual`).
+     - **Güvenli Oturum & Kriptografik Token**: 64 karakterlik rastgele oturum anahtarları, `sessionStorage` izolasyonu ve otomatik zaman aşımı.
+     - **Güvenlik Denetim Günlüğü (Audit Ledger)**: Tüm kimlik doğrulama olaylarını ve bot engellemelerini zaman damgasıyla kaydeden iz kayıt defteri.
+  2. **Kullanıcı Arayüzü & Yönetim Paneli**:
+     - Navbar'da "Yönetici Girişi 🔐" butonu ve oturum açıldığında "👑 Yönetici Paneli" + "Çıkış 🚪" düğmeleri.
+     - Şık Glassmorphism tasarımlı Giriş Modalı ve Canvas CAPTCHA yenileme (🔄) butonu.
+     - **Yönetici Paneli (`#adminDashboardModal`)**:
+       - *Sandık Kasası Tab'ı*: Gizli takılar dahil tüm hediyelerin gerçek gönderen isimleri ve tutarlarının listesi.
+       - *LCV Misafir Listesi Tab'ı*: Tüm misafirlerin katılım, kişi sayısı, çocuk sayısı ve menü tercihleri.
+       - *Güvenlik Günlüğü Tab'ı*: Canlı güvenlik ve giriş olayları.
+       - *Şifreli Yedek İndir*: Tek tıkla JSON formatında veri dışa aktarımı.
+  3. **Güvenlik Başlıkları & CSP**:
+     - `vercel.json` ve `index.html` üzerinde sıkı Content-Security-Policy (CSP), HSTS preload, X-Content-Type-Options ve X-Frame-Options entegrasyonu.
+- **Doğrulama**:
+  - `tests/security.test.js` ve `tests/site.test.js` dahil olmak üzere 45 testin tamamı (%100) başarıyla geçti (`node --test tests/*.test.js`).
+  - GitHub (`origin/main`) deposuna pushlandı, Vercel canlı dağıtımı güncellendi.
+
 
 
