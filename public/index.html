@@ -663,6 +663,183 @@
         <p><strong>4. Çerezler:</strong> Platformda oturum ve şablon tercihlerini hatırlamak amacıyla yalnızca zorunlu çerezler kullanılır.</p>
       </div>
     </div>
+  <!-- Yönetici & Çift Giriş Modalı (High Security & CAPTCHA) -->
+  <div id="loginModal" class="modal-backdrop" aria-hidden="true" role="dialog">
+    <div class="modal-card glass-panel login-modal-card">
+      <button class="modal-close-btn" id="closeLoginModalBtn" aria-label="Kapat">&times;</button>
+      <div class="modal-header">
+        <span class="modal-item-icon">🛡️</span>
+        <h3>Güvenli Yönetici Girişi</h3>
+        <p class="modal-sub">Düğün organizasyonu, takı sandığı ve LCV yönetim paneli</p>
+      </div>
+
+      <!-- Rate Limit or Error Alert Box -->
+      <div id="loginAlertBox" class="security-alert-box hidden" role="alert"></div>
+
+      <form id="adminLoginForm" class="modal-form" autocomplete="off">
+        <!-- Anti-Bot Honeypot Trap -->
+        <div class="security-hp-field" style="display:none !important; opacity:0; position:absolute; left:-9999px;">
+          <input type="text" name="login_hp_trap" id="loginHoneypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </div>
+
+        <div class="form-group">
+          <label for="loginEmail">Yönetici E-Posta / Kullanıcı Adı *</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">✉️</span>
+            <input type="email" id="loginEmail" required placeholder="yonetici@11hopem.com" class="form-input with-icon" autocomplete="username">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Şifre *</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">🔑</span>
+            <input type="password" id="loginPassword" required placeholder="••••••••" class="form-input with-icon" autocomplete="current-password">
+            <button type="button" id="togglePasswordBtn" class="password-toggle-btn" aria-label="Şifreyi Göster/Gizle">👁️</button>
+          </div>
+        </div>
+
+        <!-- Visual Canvas CAPTCHA -->
+        <div class="form-group captcha-group">
+          <label for="captchaInput">Güvenlik Doğrulaması (CAPTCHA) *</label>
+          <div class="captcha-render-box">
+            <canvas id="loginCaptchaCanvas" width="220" height="60" class="captcha-canvas"></canvas>
+            <button type="button" id="captchaRefreshBtn" class="captcha-refresh-btn" title="Yeni Güvenlik Kodu Al" aria-label="Yenile">🔄</button>
+          </div>
+          <input type="text" id="captchaInput" required maxlength="10" placeholder="Yukarıdaki kodu giriniz" class="form-input captcha-input" autocomplete="off" autocorrect="off" autocapitalize="characters">
+          <small class="captcha-hint">Harf ve rakamlardan oluşan güvenlik kodunu giriniz (büyük/küçük harf duyarsızdır).</small>
+        </div>
+
+        <div class="login-credentials-hint">
+          <span class="hint-badge">Demo Giriş Bilgileri:</span>
+          <span><strong>yonetici@11hopem.com</strong> / <strong>Dugun2026!</strong></span>
+        </div>
+
+        <button type="submit" class="btn-gold-glow btn-full" id="submitLoginBtn">
+          <span>🔐 Güvenli Oturum Aç</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Yönetici & Çift Paneli Modalı -->
+  <div id="adminDashboardModal" class="modal-backdrop" aria-hidden="true" role="dialog">
+    <div class="modal-card glass-panel admin-dashboard-card">
+      <button class="modal-close-btn" id="closeAdminDashboardBtn" aria-label="Kapat">&times;</button>
+      
+      <div class="admin-header">
+        <div class="admin-header-title">
+          <span class="admin-crown-badge">👑</span>
+          <div>
+            <h3>Çift &amp; Organizasyon Güvenli Paneli</h3>
+            <p class="admin-user-info">Aktif Oturum: <strong id="adminSessionUser">yonetici@11hopem.com</strong> (Elif &amp; Kerem)</p>
+          </div>
+        </div>
+        <div class="admin-header-actions">
+          <button id="adminExportBackupBtn" class="btn-admin-action">📥 Şifreli Yedek İndir (JSON)</button>
+          <button id="adminDashboardLogoutBtn" class="btn-admin-logout">Çıkış Yap 🚪</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab-btn active" data-tab="tab-vault">🪙 Sandık Kasası &amp; Gizli Takılar</button>
+        <button class="admin-tab-btn" data-tab="tab-rsvp">💌 LCV Misafir Listesi</button>
+        <button class="admin-tab-btn" data-tab="tab-audit">🛡️ Güvenlik Denetim Günlüğü</button>
+      </div>
+
+      <!-- Tab 1: Sandık Kasası -->
+      <div id="tab-vault" class="admin-tab-content active">
+        <div class="admin-stats-summary">
+          <div class="admin-stat-card">
+            <span class="stat-num" id="adminTotalCash">0 ₺</span>
+            <span class="stat-label">Toplam Nakit Hediye</span>
+          </div>
+          <div class="admin-stat-card">
+            <span class="stat-num" id="adminTotalGold">0 gr</span>
+            <span class="stat-label">Toplam Altın Miktarı</span>
+          </div>
+          <div class="admin-stat-card">
+            <span class="stat-num" id="adminTotalGiftsCount">0</span>
+            <span class="stat-label">Toplam Takı Sayısı</span>
+          </div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="adminVaultTable">
+            <thead>
+              <tr>
+                <th>Gönderen</th>
+                <th>Hediye Türü</th>
+                <th>Tutar / Altın</th>
+                <th>Gizlilik</th>
+                <th>Tebrik Mesajı</th>
+                <th>Tarih</th>
+              </tr>
+            </thead>
+            <tbody id="adminVaultTableBody">
+              <!-- Dynamic rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: LCV Listesi -->
+      <div id="tab-rsvp" class="admin-tab-content">
+        <div class="admin-stats-summary">
+          <div class="admin-stat-card">
+            <span class="stat-num" id="adminRsvpAttending">0</span>
+            <span class="stat-label">Katılan Davetli</span>
+          </div>
+          <div class="admin-stat-card">
+            <span class="stat-num" id="adminRsvpChildren">0</span>
+            <span class="stat-label">Çocuk Sayısı</span>
+          </div>
+          <div class="admin-stat-card">
+            <span class="stat-num" id="adminRsvpDeclined">0</span>
+            <span class="stat-label">Katılamayan</span>
+          </div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="adminRsvpTable">
+            <thead>
+              <tr>
+                <th>Davetli Adı</th>
+                <th>Durum</th>
+                <th>Kişi</th>
+                <th>Menü Tercihi</th>
+                <th>Özel Not</th>
+                <th>Tarih</th>
+              </tr>
+            </thead>
+            <tbody id="adminRsvpTableBody">
+              <!-- Dynamic rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: Güvenlik Denetim Günlüğü -->
+      <div id="tab-audit" class="admin-tab-content">
+        <div class="audit-intro">
+          <p>🛡️ SHA-256 bütünlük doğrulamalı gerçek zamanlı güvenlik olayları (Giriş denemeleri, CAPTCHA kontrolleri, Bot engellemeleri):</p>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="adminAuditTable">
+            <thead>
+              <tr>
+                <th>Zaman</th>
+                <th>Olay Türü</th>
+                <th>Seviye</th>
+                <th>Detay</th>
+              </tr>
+            </thead>
+            <tbody id="adminAuditTableBody">
+              <!-- Dynamic rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
   </div>
 
   <script type="module" src="assets/js/main.js"></script>
