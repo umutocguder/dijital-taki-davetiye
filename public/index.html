@@ -12,6 +12,7 @@
   <meta name="author" content="11hopem Software Ltd. Şti.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://dijital-taki-davetiye.vercel.app/">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'none';">
 
   <!-- Favicon Standard: Browser Tab Logo & Fallbacks (Rule 16) -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -107,6 +108,9 @@
         <li><a href="#rsvp-section" class="nav-link">LCV Bildir</a></li>
         <li><a href="#share-section" class="nav-link">Özel Link Üret</a></li>
         <li><a href="#designer-section" class="nav-link btn-designer">Davetiye Tasarla 🎨</a></li>
+        <li id="navLoginItem"><button type="button" class="nav-link btn-login-nav" id="navLoginBtn">Yönetici Girişi 🔐</button></li>
+        <li id="navAdminItem" class="hidden"><button type="button" class="nav-link btn-admin-badge" id="navAdminDashboardBtn">👑 Yönetici Paneli</button></li>
+        <li id="navLogoutItem" class="hidden"><button type="button" class="nav-link btn-logout-nav" id="navLogoutBtn">Çıkış 🚪</button></li>
       </ul>
 
       <div class="nav-toggle" id="mobileNavToggle" aria-label="Menü">
@@ -307,6 +311,10 @@
         <!-- RSVP Form -->
         <div class="rsvp-form-card glass-panel">
           <form id="rsvpForm">
+            <!-- Anti-Bot Honeypot Trap -->
+            <div class="security-hp-field" style="display:none !important; opacity:0; position:absolute; left:-9999px;">
+              <input type="text" name="rsvp_website_hp" id="rsvpHoneypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+            </div>
             <div class="form-group">
               <label for="rsvpName">Adınız ve Soyadınız / Aile Adı *</label>
               <input type="text" id="rsvpName" required placeholder="Örn: Ayşe &amp; Mehmet Yılmaz" class="form-input">
@@ -557,6 +565,10 @@
 
       <form id="takiSendForm" class="modal-form">
         <input type="hidden" id="modalItemId">
+        <!-- Anti-Bot Honeypot Trap -->
+        <div class="security-hp-field" style="display:none !important; opacity:0; position:absolute; left:-9999px;">
+          <input type="text" name="taki_website_hp" id="takiHoneypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </div>
 
         <div class="form-group" id="customAmountGroup" style="display: none;">
           <label for="modalCustomAmount">Nakit Tutar (TL):</label>

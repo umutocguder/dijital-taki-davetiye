@@ -331,6 +331,9 @@ if (rsvpForm) {
     renderAttendeeList();
     rsvpForm.reset();
 
+    // Firebase Telemetry event (Rule 18)
+    metricsTracker.trackRsvpSubmitted(status, newRsvp.guestCount, newRsvp.childrenCount, dietary);
+
     playAudioChime(587.33, 0.8);
     showToast(status === 'attending' ? 'Harika! Katılım bildiriminiz kaydedildi 🥳' : 'Yanıtınız iletildi, teşekkürler 💌');
   });
@@ -388,10 +391,13 @@ if (generateLinkBtn) {
     generatedUrlInput.value = personalizedUrl;
     generatedLinkContainer.classList.remove('hidden');
 
+    metricsTracker.trackPersonalizedLinkGenerated(guestName);
+
     const msgTemplate = `Sayın ${guestName}, bu mutlu günümüzde (${currentEvent.brideName} & ${currentEvent.groomName} ${currentEvent.eventType}) sizleri de aramızda görmekten büyük onur ve mutluluk duyarız. Davetiyeniz ve LCV katılım bildiriminiz için tıklayınız: ${personalizedUrl}`;
     whatsappPreviewText.textContent = `“${msgTemplate}”`;
 
     whatsappShareBtn.onclick = () => {
+      metricsTracker.trackWhatsAppShare('personalized_invite');
       const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(msgTemplate)}`;
       window.open(waUrl, '_blank');
     };
@@ -424,6 +430,8 @@ function initDesignerStudio() {
       selector.querySelectorAll('.template-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       applyTemplateTheme(btn.dataset.tmplId);
+      const chosenTmpl = TEMPLATES.find(t => t.id === btn.dataset.tmplId);
+      if (chosenTmpl) metricsTracker.trackTemplateChanged(chosenTmpl.id, chosenTmpl.name);
     });
   });
 
