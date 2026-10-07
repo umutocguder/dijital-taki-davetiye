@@ -71,26 +71,26 @@ export function isValidEmail(email) {
  */
 export function validatePasswordStrength(password) {
   if (typeof password !== 'string') {
-    return { isValid: false, score: 0, feedback: ['Şifre metin formatında olmalıdır.'] };
+    return { isValid: false, score: 0, feedback: ['Password must be a text string.'] };
   }
 
   const feedback = [];
   let score = 0;
 
   if (password.length >= 8) score++;
-  else feedback.push('En az 8 karakter olmalıdır.');
+  else feedback.push('At least 8 characters required.');
 
   if (/[A-Z]/.test(password)) score++;
-  else feedback.push('En az bir büyük harf (A-Z) içermelidir.');
+  else feedback.push('At least one uppercase letter (A-Z) required.');
 
   if (/[a-z]/.test(password)) score++;
-  else feedback.push('En az bir küçük harf (a-z) içermelidir.');
+  else feedback.push('At least one lowercase letter (a-z) required.');
 
   if (/[0-9]/.test(password)) score++;
-  else feedback.push('En az bir rakam (0-9) içermelidir.');
+  else feedback.push('At least one digit (0-9) required.');
 
   if (/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) score++;
-  else feedback.push('En az bir özel karakter (!@#$%^&* vb.) içermelidir.');
+  else feedback.push('At least one special character (!@#$%^&* etc.) required.');
 
   return {
     isValid: score >= 4 && password.length >= 8,
@@ -327,21 +327,21 @@ export function renderCaptchaToCanvas(canvas, challenge) {
  */
 export function verifyCaptchaChallenge(token, userInput) {
   if (!token || typeof token !== 'string') {
-    return { valid: false, error: 'Güvenlik kodu anahtarı eksik.' };
+    return { valid: false, error: 'Security code key is missing.' };
   }
 
   const record = activeCaptchas.get(token);
   if (!record) {
-    return { valid: false, error: 'Güvenlik kodu bulunamadı veya süresi dolmuş.' };
+    return { valid: false, error: 'Security code not found or expired.' };
   }
 
   if (record.used) {
-    return { valid: false, error: 'Bu güvenlik kodu daha önce kullanılmış (tekrar kullanılamaz).' };
+    return { valid: false, error: 'Security code has already been used (single-use enforced).' };
   }
 
   if (Date.now() > record.expiresAt) {
     activeCaptchas.delete(token);
-    return { valid: false, error: 'Güvenlik kodunun süresi doldu. Lütfen yenileyiniz.' };
+    return { valid: false, error: 'Security code has expired. Please refresh.' };
   }
 
   // Mark as used immediately (single-use token protection)
@@ -353,7 +353,7 @@ export function verifyCaptchaChallenge(token, userInput) {
     return { valid: true };
   }
 
-  return { valid: false, error: 'Girilen güvenlik kodu hatalı.' };
+  return { valid: false, error: 'Invalid security code.' };
 }
 
 // --- 3. Rate Limiting & Brute Force Prevention ---
@@ -481,7 +481,7 @@ export async function authenticateAdmin({
     logSecurityEvent('RATE_LIMIT_BLOCKED', 'WARN', { key: cleanKey, retryAfterSeconds: rateLimit.retryAfterSeconds });
     return {
       success: false,
-      error: `Çok fazla başarısız deneme yapıldı. Lütfen ${rateLimit.retryAfterSeconds} saniye bekleyin.`,
+      error: `Too many failed attempts. Please wait ${rateLimit.retryAfterSeconds} seconds.`,
       retryAfterSeconds: rateLimit.retryAfterSeconds
     };
   }
@@ -492,7 +492,7 @@ export async function authenticateAdmin({
     recordFailedAttempt(cleanKey);
     return {
       success: false,
-      error: 'Güvenlik ihlali tespit edildi (Otomasyon botu engellendi).'
+      error: 'Security violation detected (Automation bot blocked).'
     };
   }
 
@@ -503,7 +503,7 @@ export async function authenticateAdmin({
     recordFailedAttempt(cleanKey);
     return {
       success: false,
-      error: captchaResult.error || 'Güvenlik kodu doğrulaması başarısız.'
+      error: captchaResult.error || 'Security code verification failed.'
     };
   }
 
@@ -518,14 +518,14 @@ export async function authenticateAdmin({
     if (failedInfo.isBlocked) {
       return {
         success: false,
-        error: `Hatalı giriş! Çok fazla deneme nedeniyle hesabınız ${failedInfo.retryAfterSeconds} saniye kilitlendi.`,
+        error: `Authentication failed! Too many attempts, account locked for ${failedInfo.retryAfterSeconds} seconds.`,
         retryAfterSeconds: failedInfo.retryAfterSeconds
       };
     }
 
     return {
       success: false,
-      error: `Kullanıcı adı veya şifre hatalı. (Kalan hak: ${MAX_LOGIN_ATTEMPTS - failedInfo.attempts})`
+      error: `Invalid username or password. (Remaining attempts: ${MAX_LOGIN_ATTEMPTS - failedInfo.attempts})`
     };
   }
 
@@ -538,7 +538,7 @@ export async function authenticateAdmin({
   const sessionUser = {
     email: cleanEmail,
     role: 'ADMIN',
-    name: 'Elif & Kerem (Organizasyon Yöneticisi)',
+    name: 'Elif & Kerem (Event Administrator)',
     permissions: ['VIEW_VAULT', 'EXPORT_BACKUP', 'VIEW_RSVP', 'VIEW_AUDIT_LOGS']
   };
 
@@ -574,22 +574,22 @@ export async function authenticateAdmin({
  */
 export function validateSession(token) {
   if (!token || typeof token !== 'string') {
-    return { valid: false, error: 'Oturum anahtarı bulunamadı.' };
+    return { valid: false, error: 'Session token not found.' };
   }
 
   if (isTokenRevoked(token)) {
-    return { valid: false, error: 'Oturum sonlandırılmış (kara listede).' };
+    return { valid: false, error: 'Session revoked (blacklisted).' };
   }
 
   const session = activeSessions.get(token);
   if (!session) {
-    return { valid: false, error: 'Geçersiz oturum.' };
+    return { valid: false, error: 'Invalid session.' };
   }
 
   if (Date.now() > session.expiresAt) {
     activeSessions.delete(token);
     logSecurityEvent('SESSION_EXPIRED', 'INFO', { token: token.slice(0, 8) + '...' });
-    return { valid: false, error: 'Oturum süresi doldu. Lütfen tekrar giriş yapın.' };
+    return { valid: false, error: 'Session expired. Please log in again.' };
   }
 
   // Extend rolling session
@@ -743,16 +743,16 @@ export function revokeToken(token, reason = 'LOGOUT') {
  */
 export async function verifyAuthToken(token, secret = TOKEN_SIGNING_SECRET) {
   if (!token || typeof token !== 'string') {
-    return { valid: false, error: 'Token bulunamadı.' };
+    return { valid: false, error: 'Token not found.' };
   }
 
   if (isTokenRevoked(token)) {
-    return { valid: false, error: 'Token iptal edilmiş (kara listede).' };
+    return { valid: false, error: 'Token revoked (blacklisted).' };
   }
 
   const parts = token.split('.');
   if (parts.length !== 3) {
-    return { valid: false, error: 'Geçersiz token formatı.' };
+    return { valid: false, error: 'Invalid token format.' };
   }
 
   const [b64Header, b64Payload, signature] = parts;
@@ -761,23 +761,23 @@ export async function verifyAuthToken(token, secret = TOKEN_SIGNING_SECRET) {
 
   if (!timingSafeEqual(signature, expectedSig)) {
     logSecurityEvent('TOKEN_TAMPER_DETECTED', 'CRITICAL', { signaturePrefix: signature.slice(0, 8) });
-    return { valid: false, error: 'Geçersiz token imzası (güvenlik ihlali / veri tahrifatı tespit edildi).' };
+    return { valid: false, error: 'Invalid token signature (security breach / data tampering detected).' };
   }
 
   let payload;
   try {
     payload = JSON.parse(base64UrlDecode(b64Payload));
   } catch {
-    return { valid: false, error: 'Token içeriği çözülemedi.' };
+    return { valid: false, error: 'Failed to parse token payload.' };
   }
 
   if (payload.jti && isTokenRevoked(payload.jti)) {
-    return { valid: false, error: 'Token iptal edilmiş (kara listede).' };
+    return { valid: false, error: 'Token revoked (blacklisted).' };
   }
 
   if (payload.exp && Date.now() > payload.exp) {
     logSecurityEvent('TOKEN_EXPIRED', 'INFO', { jti: payload.jti });
-    return { valid: false, error: 'Token süresi dolmuş.' };
+    return { valid: false, error: 'Token expired.' };
   }
 
   return { valid: true, payload };
@@ -819,7 +819,7 @@ export function logSecurityEvent(event, severity = 'INFO', details = {}) {
 export function getSecurityAuditLogs(sessionToken) {
   const sessionCheck = validateSession(sessionToken);
   if (!sessionCheck.valid) {
-    return { success: false, error: 'Yetkisiz erişim: Denetim günlüğünü yalnızca yöneticiler görebilir.' };
+    return { success: false, error: 'Unauthorized access: Audit ledger is restricted to administrators.' };
   }
 
   return {

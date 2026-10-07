@@ -229,7 +229,7 @@ describe('Enterprise Security & Authentication Engine Tests', () => {
       });
 
       assert.strictEqual(result.success, false);
-      assert.ok(result.error.includes('Güvenlik ihlali'));
+      assert.ok(result.error.includes('Security violation'));
     });
 
     it('should reject incorrect credentials and record attempts', async () => {
@@ -246,7 +246,7 @@ describe('Enterprise Security & Authentication Engine Tests', () => {
       });
 
       assert.strictEqual(result.success, false);
-      assert.ok(result.error.includes('hatalı'));
+      assert.ok(result.error.includes('Invalid'));
     });
   });
 
@@ -257,7 +257,7 @@ describe('Enterprise Security & Authentication Engine Tests', () => {
       // Unauthorized request to view audit logs
       const unauthCheck = getSecurityAuditLogs('invalid-token-xyz');
       assert.strictEqual(unauthCheck.success, false);
-      assert.ok(unauthCheck.error.includes('Yetkisiz'));
+      assert.ok(unauthCheck.error.includes('Unauthorized'));
 
       // Authorized request
       const challenge = generateCaptchaChallenge(5);
@@ -315,7 +315,7 @@ describe('Enterprise Security & Authentication Engine Tests', () => {
 
       const result = await verifyAuthToken(tamperedToken);
       assert.strictEqual(result.valid, false);
-      assert.ok(result.error.includes('veri tahrifatı') || result.error.includes('imza'));
+      assert.ok(result.error.includes('tampering') || result.error.includes('signature'));
     });
 
     it('should reject expired tokens automatically', async () => {
@@ -324,7 +324,7 @@ describe('Enterprise Security & Authentication Engine Tests', () => {
       const result = await verifyAuthToken(expiredToken);
 
       assert.strictEqual(result.valid, false);
-      assert.ok(result.error.includes('süresi dolmuş'));
+      assert.ok(result.error.includes('expired'));
     });
 
     it('should enforce token revocation and permanent blacklist upon logout', async () => {
@@ -340,7 +340,7 @@ describe('Enterprise Security & Authentication Engine Tests', () => {
       // Subsequent verification must fail
       const afterRevoke = await verifyAuthToken(token);
       assert.strictEqual(afterRevoke.valid, false);
-      assert.ok(afterRevoke.error.includes('iptal edilmiş') || afterRevoke.error.includes('kara listede'));
+      assert.ok(afterRevoke.error.includes('revoked') || afterRevoke.error.includes('blacklisted'));
     });
 
     it('should reject malformed or non-string tokens gracefully without throwing', async () => {
