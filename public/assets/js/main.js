@@ -134,7 +134,7 @@ function updateCountdown() {
 setInterval(updateCountdown, 1000);
 updateCountdown();
 
-// --- 5. Takı Merasimi Catalog & Vault Logic ---
+// --- 5. Gold Gifting Catalog & Vault Logic ---
 function renderTakiCatalog() {
   const grid = document.getElementById('takiCatalogGrid');
   if (!grid) return;
@@ -253,7 +253,7 @@ if (takiSendForm) {
     // Anti-Bot Honeypot Protection
     const honeypotVal = document.getElementById('takiHoneypot')?.value;
     if (!verifyHoneypot(honeypotVal)) {
-      console.warn('Bot attack prevented on Takı form submission.');
+      console.warn('Bot attack prevented on wedding gift submission.');
       return;
     }
 

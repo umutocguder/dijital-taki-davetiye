@@ -6,7 +6,7 @@
 
 /**
  * Firebase Metrics & Telemetry Service (Rule 18)
- * Project: Dijital Takı & Davetiye Platformu
+ * Project: Digital Gifting & Invitation Platform
  * Cloud: hopem-software-cloud (691994382715)
  */
 
