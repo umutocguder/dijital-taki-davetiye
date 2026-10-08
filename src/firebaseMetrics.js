@@ -22,6 +22,68 @@ export const FIREBASE_CONFIG = {
 
 const TELEMETRY_STORAGE_KEY = 'taki_telemetry_events';
 
+/**
+ * Converts standard JavaScript object into Firestore REST API field map.
+ * @param {object} obj
+ * @returns {object} Firestore REST fields structure
+ */
+export function toFirestoreFields(obj) {
+  const fields = {};
+  if (!obj || typeof obj !== 'object') return fields;
+
+  for (const [key, val] of Object.entries(obj)) {
+    if (val === undefined || val === null) {
+      fields[key] = { nullValue: null };
+    } else if (typeof val === 'boolean') {
+      fields[key] = { booleanValue: val };
+    } else if (typeof val === 'number') {
+      if (Number.isInteger(val)) {
+        fields[key] = { integerValue: String(val) };
+      } else {
+        fields[key] = { doubleValue: val };
+      }
+    } else if (typeof val === 'string') {
+      fields[key] = { stringValue: val.substring(0, 500) };
+    } else if (typeof val === 'object') {
+      try {
+        fields[key] = { stringValue: JSON.stringify(val).substring(0, 500) };
+      } catch {
+        fields[key] = { stringValue: '[Complex Object]' };
+      }
+    }
+  }
+  return fields;
+}
+
+/**
+ * Sends a validated log document to Cloud Firestore REST API.
+ * Non-blocking, zero external SDK dependencies.
+ * @param {string} collectionName
+ * @param {object} payload
+ * @param {object} config
+ * @returns {Promise<boolean>}
+ */
+export async function sendToFirestoreRest(collectionName, payload, config = FIREBASE_CONFIG) {
+  if (!config?.projectId || !config?.apiKey) return false;
+  if (typeof fetch !== 'function') return false;
+
+  const url = `https://firestore.googleapis.com/v1/projects/${config.projectId}/databases/(default)/documents/${collectionName}?key=${config.apiKey}`;
+  const fields = toFirestoreFields(payload);
+
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields }),
+      keepalive: true
+    });
+    return response.ok;
+  } catch (err) {
+    // Non-blocking network fallback
+    return false;
+  }
+}
+
 export class FirebaseMetricsTracker {
   constructor(config = FIREBASE_CONFIG) {
     this.config = config;
@@ -72,7 +134,14 @@ export class FirebaseMetricsTracker {
     }
   }
 
-  trackEvent(eventName, params = {}) {
+  /**
+   * Tracks an event, queues in local storage and streams to Firestore collection.
+   * @param {string} eventName
+   * @param {object} params
+   * @param {string} collectionName
+   * @returns {object} enrichedPayload
+   */
+  trackEvent(eventName, params = {}, collectionName = 'telemetry_logs') {
     const enrichedPayload = {
       event: eventName,
       timestamp: new Date().toISOString(),
@@ -87,6 +156,11 @@ export class FirebaseMetricsTracker {
     this.eventQueue.push(enrichedPayload);
     this.persistEvents();
 
+    // Asynchronously dispatch to Cloud Firestore REST
+    sendToFirestoreRest(collectionName, enrichedPayload, this.config).catch(() => {
+      // Non-blocking
+    });
+
     // Log to console in development
     if (typeof window !== 'undefined' && window.location.hostname === 'localhost') {
       console.log(`[Firebase Metrics] ${eventName}:`, enrichedPayload);
@@ -95,8 +169,46 @@ export class FirebaseMetricsTracker {
     return enrichedPayload;
   }
 
+  /**
+   * Dispatches security audit log to Firestore security_audit_logs collection.
+   * @param {string} event
+   * @param {string} severity
+   * @param {object} details
+   */
+  trackSecurityAudit(event, severity = 'INFO', details = {}) {
+    return this.trackEvent(event, {
+      severity,
+      ...details
+    }, 'security_audit_logs');
+  }
+
+  /**
+   * Dispatches visitor access log to Firestore visitor_logs collection.
+   * @param {string} event
+   * @param {object} details
+   */
+  trackVisitor(event, details = {}) {
+    return this.trackEvent(event, {
+      ...details
+    }, 'visitor_logs');
+  }
+
+  /**
+   * Dispatches app runtime log to Firestore app_logs collection.
+   * @param {string} logLevel
+   * @param {string} message
+   * @param {object} details
+   */
+  trackAppLog(logLevel = 'INFO', message = '', details = {}) {
+    return this.trackEvent(`APP_${logLevel.toUpperCase()}`, {
+      logLevel,
+      message,
+      ...details
+    }, 'app_logs');
+  }
+
   // Pre-configured conversion and engagement metrics
-  trackPageView(pageTitle = document.title) {
+  trackPageView(pageTitle = (typeof document !== 'undefined' ? document.title : '')) {
     return this.trackEvent('page_view', {
       page_title: pageTitle,
       page_location: typeof window !== 'undefined' ? window.location.href : ''

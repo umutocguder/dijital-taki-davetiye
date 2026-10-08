@@ -9,6 +9,8 @@ import assert from 'node:assert/strict';
 import {
   FIREBASE_CONFIG,
   FirebaseMetricsTracker,
+  toFirestoreFields,
+  sendToFirestoreRest
 } from '../src/firebaseMetrics.js';
 
 describe('Rule 18 Firebase Metrics & Telemetry Tests', () => {
@@ -24,6 +26,23 @@ describe('Rule 18 Firebase Metrics & Telemetry Tests', () => {
     const result = tracker.init();
     assert.strictEqual(result, true);
     assert.strictEqual(tracker.initialized, true);
+  });
+
+  it('should convert JavaScript objects to Firestore REST field format accurately', () => {
+    const payload = {
+      event: 'user_action',
+      count: 42,
+      price: 199.99,
+      isVerified: true,
+      notes: null
+    };
+
+    const fields = toFirestoreFields(payload);
+    assert.deepStrictEqual(fields.event, { stringValue: 'user_action' });
+    assert.deepStrictEqual(fields.count, { integerValue: '42' });
+    assert.deepStrictEqual(fields.price, { doubleValue: 199.99 });
+    assert.deepStrictEqual(fields.isVerified, { booleanValue: true });
+    assert.deepStrictEqual(fields.notes, { nullValue: null });
   });
 
   it('should record page view events with expected metadata', () => {
@@ -97,6 +116,20 @@ describe('Rule 18 Firebase Metrics & Telemetry Tests', () => {
     assert.strictEqual(event.template_id, 'royal-velvet');
   });
 
+  it('should record security audit logs and visitor logs', () => {
+    const tracker = new FirebaseMetricsTracker();
+    const secEvent = tracker.trackSecurityAudit('CAPTCHA_VERIFIED', 'INFO', { ip: '127.0.0.1' });
+    const visEvent = tracker.trackVisitor('VISITOR_PAGE_ENTER', { section: 'hero' });
+    const appEvent = tracker.trackAppLog('WARN', 'Slow network detected');
+
+    assert.strictEqual(secEvent.event, 'CAPTCHA_VERIFIED');
+    assert.strictEqual(secEvent.severity, 'INFO');
+    assert.strictEqual(visEvent.event, 'VISITOR_PAGE_ENTER');
+    assert.strictEqual(visEvent.section, 'hero');
+    assert.strictEqual(appEvent.event, 'APP_WARN');
+    assert.strictEqual(appEvent.logLevel, 'WARN');
+  });
+
   it('should maintain rolling queue and allow retrieving recent events', () => {
     const tracker = new FirebaseMetricsTracker();
     tracker.trackEvent('test_event_1');
@@ -105,5 +138,10 @@ describe('Rule 18 Firebase Metrics & Telemetry Tests', () => {
     const recent = tracker.getRecentEvents(5);
     assert.ok(recent.length >= 2);
     assert.strictEqual(recent[recent.length - 1].event, 'test_event_2');
+  });
+
+  it('should return false gracefully if fetch is unavailable or config is invalid', async () => {
+    const result = await sendToFirestoreRest('telemetry_logs', { event: 'test' }, null);
+    assert.strictEqual(result, false);
   });
 });
