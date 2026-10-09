@@ -100,5 +100,19 @@ Kullanıcının "online takı takılabilen bir web sitesi yapar mısın aynı an
      - Statik analiz sıfır hata ile tamamlandı (`node scripts/lintCheck.js`).
      - `npm run build` ile `public/` derleme çıktıları eşitlendi.
 
+---
+
+### [2026-10-09 11:15] - Otonom CI/CD Pipeline & Otomatik Versiyon Dağıtımı (v1.0.1)
+- **Görev ve Amaç**: Kural 23 DevOps ve CI/CD standartları kapsamında GitHub Actions pipeline'ı, otomatik semantik versiyonlama (`patch`/`minor`/`major`) ve GitHub Release mekanizması kuruldu.
+- **Teknik Kararlar**:
+  - `.github/workflows/ci-cd.yml` eklendi (Node.js LTS, Rule 20 lint check, Rule 17 backup doğrulaması, `node --test tests/*.test.js`).
+  - `scripts/bumpVersion.js` ile semantik versiyon artırma ve changelog otomasyonu sağlandı.
+  - GitHub Actions run `#37903081685` %100 başarıyla tamamlandı ve `v1.0.1` GitHub Release paketi yayınlandı.
+- **Doğrulama**:
+  - Testler: 53/53 passed (%100).
+  - GitHub Actions: All jobs passed.
+  - Canlı Ortam: `https://dijital-taki-davetiye.vercel.app`
+
+
 
 
