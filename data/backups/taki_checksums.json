@@ -1,60 +1,5 @@
 [
   {
-    "timestamp": "2026-10-08T07:34:39.824Z",
-    "app": "Digital Gifting & Invitation Platform",
-    "eventId": "dugun-2026-elif-kerem",
-    "giftsCount": 3,
-    "rsvpsCount": 3,
-    "sha256": "94aee5f764236bfad54f4646d29801a716565407e39c3e2d290ecdddc6dc348c",
-    "fileSize": 11110,
-    "backupFile": "taki_backup_2026-10-08T07-34-39-823Z.json",
-    "latestBackupFile": "taki_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-08T07:34:40.019Z",
-    "app": "Digital Gifting & Invitation Platform",
-    "eventId": "dugun-2026-elif-kerem",
-    "giftsCount": 3,
-    "rsvpsCount": 3,
-    "sha256": "71b4a7d26f16cc2aed804919c0fd364d35c2478c9511efe8aa37a8e5c8e97e3e",
-    "fileSize": 11110,
-    "backupFile": "taki_backup_2026-10-08T07-34-40-018Z.json",
-    "latestBackupFile": "taki_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-08T07:34:40.021Z",
-    "app": "Digital Gifting & Invitation Platform",
-    "eventId": "dugun-2026-elif-kerem",
-    "giftsCount": 3,
-    "rsvpsCount": 3,
-    "sha256": "fa1924c31657af7dd4d48fe855334c2d7f32d0c45447ff4618dca80b96efb85d",
-    "fileSize": 11110,
-    "backupFile": "taki_backup_2026-10-08T07-34-40-020Z.json",
-    "latestBackupFile": "taki_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-08T07:34:40.021Z",
-    "app": "Digital Gifting & Invitation Platform",
-    "eventId": "dugun-2026-elif-kerem",
-    "giftsCount": 3,
-    "rsvpsCount": 3,
-    "sha256": "fdc1b7f57ceb74ea81deef8349611146d65efc887227a630f649827d85932ea9",
-    "fileSize": 11110,
-    "backupFile": "taki_backup_2026-10-08T07-34-40-021Z.json",
-    "latestBackupFile": "taki_latest_backup.json"
-  },
-  {
-    "timestamp": "2026-10-08T07:34:40.022Z",
-    "app": "Digital Gifting & Invitation Platform",
-    "eventId": "dugun-2026-elif-kerem",
-    "giftsCount": 3,
-    "rsvpsCount": 3,
-    "sha256": "47380c9333fd0ca3fe64d32dcfcbd1dc034966cfc77b80c62ad64fea49fd307b",
-    "fileSize": 11110,
-    "backupFile": "taki_backup_2026-10-08T07-34-40-022Z.json",
-    "latestBackupFile": "taki_latest_backup.json"
-  },
-  {
     "timestamp": "2026-10-08T07:36:11.030Z",
     "app": "Digital Gifting & Invitation Platform",
     "eventId": "dugun-2026-elif-kerem",
@@ -327,6 +272,61 @@
     "sha256": "0d841aef5ed9d01290f82d5f490139f958795a92cc41105197b0a7beb8bd8ef0",
     "fileSize": 11110,
     "backupFile": "taki_backup_2026-10-12T10-28-27-065Z.json",
+    "latestBackupFile": "taki_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-12T10:44:42.309Z",
+    "app": "Digital Gifting & Invitation Platform",
+    "eventId": "dugun-2026-elif-kerem",
+    "giftsCount": 3,
+    "rsvpsCount": 3,
+    "sha256": "f0c3a9491f00e8b2d1160f571944fabf5eae38f77993c11bfe58b34f92f6adc8",
+    "fileSize": 11110,
+    "backupFile": "taki_backup_2026-10-12T10-44-42-308Z.json",
+    "latestBackupFile": "taki_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-12T10:44:42.478Z",
+    "app": "Digital Gifting & Invitation Platform",
+    "eventId": "dugun-2026-elif-kerem",
+    "giftsCount": 3,
+    "rsvpsCount": 3,
+    "sha256": "abe94e9b739716d934c9917c35074ba01209595e96ecfc22c9703b2c6d23b451",
+    "fileSize": 11110,
+    "backupFile": "taki_backup_2026-10-12T10-44-42-477Z.json",
+    "latestBackupFile": "taki_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-12T10:44:42.480Z",
+    "app": "Digital Gifting & Invitation Platform",
+    "eventId": "dugun-2026-elif-kerem",
+    "giftsCount": 3,
+    "rsvpsCount": 3,
+    "sha256": "d19e8bb97eebbdec6bd7c531fee106d80a35d7aed53ccafae66fdb9a628dbc50",
+    "fileSize": 11110,
+    "backupFile": "taki_backup_2026-10-12T10-44-42-480Z.json",
+    "latestBackupFile": "taki_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-12T10:44:42.481Z",
+    "app": "Digital Gifting & Invitation Platform",
+    "eventId": "dugun-2026-elif-kerem",
+    "giftsCount": 3,
+    "rsvpsCount": 3,
+    "sha256": "d19e8bb97eebbdec6bd7c531fee106d80a35d7aed53ccafae66fdb9a628dbc50",
+    "fileSize": 11110,
+    "backupFile": "taki_backup_2026-10-12T10-44-42-480Z.json",
+    "latestBackupFile": "taki_latest_backup.json"
+  },
+  {
+    "timestamp": "2026-10-12T10:44:42.481Z",
+    "app": "Digital Gifting & Invitation Platform",
+    "eventId": "dugun-2026-elif-kerem",
+    "giftsCount": 3,
+    "rsvpsCount": 3,
+    "sha256": "8b6e42813b817b2be0fd735f1a8ad1dc1a5efe3ddeee477dcbbf0d32dd2a3720",
+    "fileSize": 11110,
+    "backupFile": "taki_backup_2026-10-12T10-44-42-481Z.json",
     "latestBackupFile": "taki_latest_backup.json"
   }
 ]
