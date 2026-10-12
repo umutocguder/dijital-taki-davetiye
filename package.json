@@ -1,6 +1,6 @@
 {
   "name": "dijital-taki-davetiye",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Online Takı Merasimi, İnteraktif Davetiye Tasarımı & Kişiselleştirilmiş LCV (RSVP) Platformu",
   "main": "src/invitationData.js",
   "type": "module",
