@@ -12,7 +12,7 @@ Bu doküman, `dijital-taki-davetiye` projesinin mimarisini, teknoloji yığını
   3. **LCV / Katılım Durumu Takibi**: "Katılıyor musunuz?" anketi, kişi sayısı, çocuk sayısı ve menü tercihleri ile gerçek zamanlı LCV yönetimi.
   4. **Kişiye Özel Davetiye & WhatsApp Paylaşımı**: Misafir adına özel oluşturulmuş benzersiz bağlantılar ve tek tıkla mesaj şablonu.
 - **Canlı Dağıtım**: Vercel (`https://dijital-taki-davetiye.vercel.app`)
-- **Telif & Mülkiyet**: 11 Hopem Software Ltd. Şti. Proprietary License.
+- **Telif & Mülkiyet**: 11Hopem Proprietary License.
 
 ---
 
@@ -27,7 +27,7 @@ Bu doküman, `dijital-taki-davetiye` projesinin mimarisini, teknoloji yığını
 ## 3. Bağlayıcı Kurallar
 1. **Kod Dili**: Kaynak kodları, değişken isimleri, fonksiyonlar, metotlar ve testler **HER ZAMAN İNGİLİZCE** yazılır.
 2. **Kullanıcı Arayüzü**: Türk geleneklerine ve düğün/takı kültürüne uygun şık ve nezih Türkçe dilinde sunulur.
-3. **11hopem İmzası**: Tüm kaynak kod dosyalarında `Created by 11hopem (11 Hopem Software Ltd. Şti.)` telif başlığı ve UI footer alanı yer alır.
+3. **11hopem İmzası**: Tüm kaynak kod dosyalarında `Created by 11Hopem` telif başlığı ve UI footer alanı yer alır.
 4. **Zorunlu Marka Kimliği & Logo**: Özgün düğün yüzüğü & altın sikke temalı vektörel logo (`assets/logo.svg`, `public/favicon.svg`, `public/favicon.ico`).
 5. **Kapsamlı SEO & Favicon**: Chrome ve mobil sekmelerinde özgün logo görünür; Open Graph, Twitter Card, Schema.org Event/Service JSON-LD yapısal verisi, `sitemap.xml` ve `robots.txt` eksiksizdir.
 6. **Otonom Veri Yedekleme (Madde 17)**: `prebuild` ve `pretest` kancaları ile takı kayıtları, davetiyeler ve LCV verileri anlık olarak yedeklenir ve SHA-256 denetim günlüğü tutulur.

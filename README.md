@@ -54,6 +54,6 @@ npm run build
 
 ## ⚖️ Telif Hakkı ve Yasal Lisans
 
-Created by **11hopem (11 Hopem Software Ltd. Şti.)**  
+Created by **11Hopem**  
 Telif Hakkı (c) 2026 11hopem. Tüm hakları saklıdır.  
 İletişim: [umutocgdr@gmail.com](mailto:umutocgdr@gmail.com)

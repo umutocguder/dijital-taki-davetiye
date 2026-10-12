@@ -1,7 +1,7 @@
 /**
- * Created by 11hopem (11 Hopem Software Ltd. Şti.)
+ * Created by 11Hopem
  * Copyright (c) 2026 11hopem. All rights reserved.
- * Licensed under 11 Hopem Software Proprietary License.
+ * Licensed under 11Hopem Proprietary License.
  */
 
 import { describe, it } from 'node:test';
@@ -42,7 +42,7 @@ describe('Site DOM, Branding, SEO & Legal Compliance Tests', () => {
     assert.ok(indexHtml.includes('<title>'), 'Meta title must exist');
     assert.ok(indexHtml.includes('name="description"'), 'Meta description must exist');
     assert.ok(indexHtml.includes('name="keywords"'), 'Meta keywords must exist');
-    assert.ok(indexHtml.includes('name="author" content="11hopem Software Ltd. Şti."'), 'Author must be 11hopem');
+    assert.ok(indexHtml.includes('name="author" content="11Hopem"'), 'Author must be 11hopem');
     assert.ok(indexHtml.includes('rel="canonical"'), 'Canonical link must exist');
 
     // OpenGraph
@@ -60,8 +60,8 @@ describe('Site DOM, Branding, SEO & Legal Compliance Tests', () => {
   });
 
   it('should satisfy Rule 9 Created by 11hopem attribution and legal compliance', () => {
-    assert.ok(indexHtml.includes('Created by 11hopem'), 'Rule 9 attribution must be present');
-    assert.ok(indexHtml.includes('11 Hopem Software Ltd. Şti.'), 'Corporate name must be present');
+    assert.ok(indexHtml.toLowerCase().includes('created by 11hopem'), 'Rule 9 attribution must be present');
+    assert.ok(indexHtml.includes('11Hopem'), 'Corporate name must be present');
     assert.ok(indexHtml.includes('KVKK Aydınlatma Metni'), 'KVKK privacy notice must be linked');
     assert.ok(indexHtml.includes('Çerez Politikası'), 'Cookie policy must be linked');
   });
