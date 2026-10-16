@@ -14,7 +14,7 @@ import {
 } from '../src/firebaseMetrics.js';
 
 describe('Rule 18 Firebase Metrics & Telemetry Tests', () => {
-  it('should have valid Firebase project configuration for 11hopem Software Cloud', () => {
+  it('should have valid Firebase project configuration for 11Hopem Cloud', () => {
     assert.strictEqual(FIREBASE_CONFIG.projectId, 'hopem-software-cloud');
     assert.strictEqual(FIREBASE_CONFIG.projectNumber, '691994382715');
     assert.strictEqual(FIREBASE_CONFIG.appId, '1:691994382715:web:e2124c561fffcadb232dde');
