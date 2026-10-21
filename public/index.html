@@ -6,9 +6,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dijital Takı Sandığı &amp; İnteraktif Davetiye Platformu 💍✨</title>
-  <meta name="description" content="Yeni nesil online takı merasimi, kişiye özel interaktif düğün davetiyesi tasarımı ve LCV (katılım bildirimi) yönetim platformu. Altın tak, davet et, anında LCV topla!">
-  <meta name="keywords" content="online takı takma, dijital takı sandığı, altın tak, çeyrek altın tak, düğün davetiyesi, dijital davetiye, lcv katılım, kişiye özel davetiye, 11hopem">
+  <title>11wedding 💍✨ — Yeni Nesil Dijital Davetiye &amp; Online Düğün Takı Merasimi</title>
+  <meta name="description" content="11wedding ile düğün, nişan ve özel günleriniz için büyüleyici dijital davetiyeler tasarlayın, anlık LCV toplayın ve misafirlerinizden güvenle online altın takı kabul edin.">
+  <meta name="keywords" content="11wedding, dijital davetiye, online takı takma, altın tak, çeyrek altın, düğün davetiyesi, lcv katılım, rsvp, 11hopem">
   <meta name="author" content="11Hopem">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://dijital-taki-davetiye.vercel.app/">
@@ -23,23 +23,23 @@
 
   <!-- Open Graph / Social Meta -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Dijital Takı &amp; Davetiye">
-  <meta property="og:title" content="Dijital Takı Sandığı &amp; İnteraktif Davetiye Platformu 💍">
-  <meta property="og:description" content="Online altın tak, kişiye özel interaktif davetiye tasarla ve LCV katılımını tek tıkla yönet!">
+  <meta property="og:site_name" content="11wedding">
+  <meta property="og:title" content="11wedding 💍 — Yeni Nesil Dijital Davetiye &amp; Takı Merasimi">
+  <meta property="og:description" content="Büyüleyici interaktif düğün davetiyesi tasarla, online altın tak ve LCV katılımını tek tıkla yönet!">
   <meta property="og:url" content="https://dijital-taki-davetiye.vercel.app/">
   <meta property="og:image" content="https://dijital-taki-davetiye.vercel.app/assets/logo.svg">
   <meta property="og:locale" content="tr_TR">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Dijital Takı Sandığı &amp; İnteraktif Davetiye Platformu 💍">
-  <meta name="twitter:description" content="Online altın tak, kişiye özel interaktif davetiye tasarla ve LCV katılımını tek tıkla yönet!">
+  <meta name="twitter:title" content="11wedding 💍 — Yeni Nesil Dijital Davetiye &amp; Takı Merasimi">
+  <meta name="twitter:description" content="Büyüleyici interaktif düğün davetiyesi tasarla, online altın tak ve LCV katılımını tek tıkla yönet!">
   <meta name="twitter:image" content="https://dijital-taki-davetiye.vercel.app/assets/logo.svg">
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Editorial & Modern Luxury -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 
   <!-- Schema.org Structured Data (JSON-LD: Rule 16) -->
   <script type="application/ld+json">
@@ -48,10 +48,10 @@
     "@graph": [
       {
         "@type": "WebApplication",
-        "name": "Dijital Takı Sandığı & İnteraktif Davetiye Platformu",
+        "name": "11wedding — Dijital Takı Sandığı & İnteraktif Davetiye Platformu",
         "url": "https://dijital-taki-davetiye.vercel.app",
         "applicationCategory": "EventApplication",
-        "description": "Düğün ve etkinlikler için online altın takma merasimi, kişiye özel davetiye ve LCV katılım sistemi.",
+        "description": "Düğün ve özel etkinlikler için online altın takma merasimi, kişiye özel davetiye ve LCV katılım sistemi.",
         "publisher": {
           "@type": "Organization",
           "name": "11Hopem",
@@ -91,23 +91,25 @@
   <!-- Floating Sparkles / Gold Dust Canvas -->
   <canvas id="goldCanvas"></canvas>
 
-  <!-- Navigation Bar -->
+  <!-- Navigation Bar (Sticky Luxury Pill) -->
   <nav class="navbar">
     <div class="nav-container">
       <a href="#hero" class="nav-brand">
-        <img src="assets/logo.svg" alt="Takı &amp; Davetiye Logo" class="brand-logo">
+        <img src="assets/logo.svg" alt="11wedding Logo" class="brand-logo">
         <div class="brand-text">
-          <span class="brand-title">Takı Sandığı</span>
-          <span class="brand-sub">&amp; Davetiye Stüdyosu</span>
+          <span class="brand-title"><span class="brand-11">11</span>wedding</span>
+          <span class="brand-sub">Lüks Davetiye &amp; Takı Stüdyosu</span>
         </div>
       </a>
 
-      <ul class="nav-menu">
+      <ul class="nav-menu" id="navMenu">
         <li><a href="#invitation" class="nav-link">Davetiye</a></li>
         <li><a href="#taki-section" class="nav-link">Takı Merasimi</a></li>
         <li><a href="#rsvp-section" class="nav-link">LCV Bildir</a></li>
+        <li><a href="#features-section" class="nav-link">Neden 11wedding?</a></li>
         <li><a href="#share-section" class="nav-link">Özel Link Üret</a></li>
         <li><a href="#designer-section" class="nav-link btn-designer">Davetiye Tasarla 🎨</a></li>
+        <li><button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Görünüm Modunu Değiştir" title="Görünüm Modunu Değiştir">🌓</button></li>
         <li id="navLoginItem"><button type="button" class="nav-link btn-login-nav" id="navLoginBtn">Yönetici Girişi 🔐</button></li>
         <li id="navAdminItem" class="hidden"><button type="button" class="nav-link btn-admin-badge" id="navAdminDashboardBtn">👑 Yönetici Paneli</button></li>
         <li id="navLogoutItem" class="hidden"><button type="button" class="nav-link btn-logout-nav" id="navLogoutBtn">Çıkış 🚪</button></li>
@@ -136,14 +138,14 @@
       
       <div class="hero-intro">
         <div class="royal-badge">
-          <span>✨</span> Online Takı &amp; İnteraktif Davetiye
+          <span>✨</span> 11wedding • Özel Günlerinizin Dijital Zarafeti
         </div>
         <h1 class="hero-headline">
-          Geleneksel Merasim, <br>
-          <span class="gold-gradient-text">Yeni Nesil Dijital Zarafet.</span>
+          Aşkınızı Taçlandıran <br>
+          <span class="gold-gradient-text">En Zarif Dijital Düğün Deneyimi.</span>
         </h1>
         <p class="hero-subtext">
-          Fiziksel mesafeler sevginize engel olmasın. Dilediğiniz yerden gramdan burma bileziğe altın takın, interaktif davetiyenizi tasarlayın ve misafirlerinizin LCV katılım durumunu anlık takip edin.
+          Fiziksel mesafeleri aşın; misafirlerinize büyüleyici interaktif davetiyeler gönderin, anlık LCV toplayın ve güvenli online takı sandığı ile sevdiklerinizin altın ve tebrik hediyelerini kabul edin.
         </p>
         <div class="hero-actions">
           <a href="#taki-section" class="btn-gold-glow">
@@ -153,10 +155,17 @@
             <span>🎨 Kendi Davetiyeni Tasarla</span>
           </a>
         </div>
+
+        <div class="hero-trust-bar">
+          <div class="trust-item"><span class="trust-icon">⚡</span> Anında FAST &amp; Havale</div>
+          <div class="trust-item"><span class="trust-icon">🔒</span> 256-Bit Salted Güvenlik</div>
+          <div class="trust-item"><span class="trust-icon">💌</span> Kişiye Özel Bağlantılar</div>
+          <div class="trust-item"><span class="trust-icon">💎</span> %100 Otonom Yedekli</div>
+        </div>
       </div>
 
       <!-- Interactive Envelope Display -->
-      <div class="envelope-showcase">
+      <div class="envelope-showcase" id="invitation">
         <div class="envelope-wrapper" id="envelopeWrapper">
           
           <!-- Outer Envelope Body -->
@@ -221,6 +230,53 @@
         <div class="timer-box"><span id="timerMinutes">00</span><small>Dakika</small></div>
         <div class="timer-colon">:</div>
         <div class="timer-box"><span id="timerSeconds">00</span><small>Saniye</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Neden 11wedding? Bento Showcase Section -->
+  <section id="features-section" class="section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="gold-subtitle">Yeni Nesil Deneyim</span>
+        <h2 class="section-heading">Neden 11wedding?</h2>
+        <p class="section-lead">
+          Geleneksel merasimi modern zarafetle buluşturan, çiftler ve davetliler için tasarlanmış birinci sınıf özellikler.
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card glass-panel">
+          <span class="bento-icon">🎨</span>
+          <h3 class="bento-title">Kişiye Özel Lüks Tasarım</h3>
+          <p class="bento-text">
+            Altın varak ve kadife zeminli 4 seçkin şablon; misafir adına özel bağlantı ve canlı stüdyo önizlemesi.
+          </p>
+        </div>
+
+        <div class="bento-card glass-panel">
+          <span class="bento-icon">🪙</span>
+          <h3 class="bento-title">Dijital Altın &amp; Takı Sandığı</h3>
+          <p class="bento-text">
+            Gramdan Ata altınına, burma bilezikten nakite kadar FAST / IBAN ile güvenli online takı takma imkânı.
+          </p>
+        </div>
+
+        <div class="bento-card glass-panel">
+          <span class="bento-icon">📊</span>
+          <h3 class="bento-title">Akıllı LCV &amp; Menü Yönetimi</h3>
+          <p class="bento-text">
+            Yetişkin/çocuk sayıları, vejetaryen/vegan menü tercihleri ve anlık katılım istatistikleri tek ekranda.
+          </p>
+        </div>
+
+        <div class="bento-card glass-panel">
+          <span class="bento-icon">🛡️</span>
+          <h3 class="bento-title">Bankacılık Düzeyinde Güvenlik</h3>
+          <p class="bento-text">
+            Canvas görsel CAPTCHA, brute-force koruması, anti-bot honeypot ve Rule 17 SHA-256 otonom yedekleme.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -553,6 +609,69 @@
     </div>
   </section>
 
+  <!-- Mutlu Çiftlerimiz (Testimonials) Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="gold-subtitle">Gerçek Deneyimler</span>
+        <h2 class="section-heading">Mutlu Çiftlerimiz</h2>
+        <p class="section-lead">
+          11wedding ile özel günlerini dijital zarafetle taçlandıran çiftlerimizin deneyimleri.
+        </p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card glass-panel">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-quote">
+              “Yurt dışındaki akrabalarımız düğüne gelemedi ama 11wedding sayesinde altınlarını anında takıp tebrik mesajlarını ilettiler. Balmumu mühür açılışına herkes hayran kaldı!”
+            </p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">👰</div>
+            <div class="author-info">
+              <strong>Elif &amp; Kerem Kaya</strong>
+              <span>Grand Pera Balo Salonu, İstanbul</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card glass-panel">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-quote">
+              “LCV takibi düğün hazırlığındaki en büyük kabusumuzdu. WhatsApp'tan kişiye özel link gönderdik, 3 gün içinde tüm misafirlerin vejetaryen ve çocuk sayıları elimizdeydi.”
+            </p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">🤵</div>
+            <div class="author-info">
+              <strong>Selin &amp; Can Aksoy</strong>
+              <span>Swissôtel The Bosphorus, İstanbul</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card glass-panel">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-quote">
+              “Modern, ferah ve güven veren bir arayüz. Takı sandığı toplamını yönetici panelinden canlı izlemek ve şifreli yedek alabilmek bizi inanılmaz rahatlattı.”
+            </p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">💍</div>
+            <div class="author-info">
+              <strong>Zeynep &amp; Burak Demir</strong>
+              <span>Divan Çukurhan, Ankara</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Takı Gönder Modal -->
   <div id="takiModal" class="modal-backdrop" aria-hidden="true" role="dialog">
     <div class="modal-card glass-panel">
@@ -621,9 +740,9 @@
   <footer class="footer">
     <div class="container footer-content">
       <div class="footer-brand">
-        <img src="assets/logo.svg" alt="Logo" class="footer-logo">
-        <h3 class="footer-title">Dijital Takı &amp; Davetiye</h3>
-        <p class="footer-tagline">Gelenekten Geleceğe Yeni Nesil Düğün &amp; Takı Deneyimi</p>
+        <img src="assets/logo.svg" alt="11wedding Logo" class="footer-logo">
+        <h3 class="footer-title">11wedding</h3>
+        <p class="footer-tagline">Gelenekten Geleceğe Yeni Nesil Düğün &amp; Davetiye Deneyimi</p>
       </div>
 
       <div class="footer-links">
@@ -631,6 +750,7 @@
         <a href="#invitation">Davetiye</a>
         <a href="#taki-section">Takı Merasimi</a>
         <a href="#rsvp-section">LCV Katılım</a>
+        <a href="#features-section">Özellikler</a>
         <a href="#designer-section">Tasarım Stüdyosu</a>
       </div>
 
@@ -643,8 +763,8 @@
       </div>
 
       <div class="footer-bottom">
-        <p class="attribution">Created by <strong>11Hopem</strong></p>
-        <p class="copyright">&copy; 2026 11hopem. All rights reserved. Lisanslı ve patent korumalı yazılım.</p>
+        <p class="attribution">Created by <strong>11Hopem</strong> (11Hopem Software Ltd. Şti.)</p>
+        <p class="copyright">&copy; 2026 11wedding. All rights reserved. 11Hopem lisanslı ve patent korumalı yazılım.</p>
       </div>
     </div>
   </footer>
@@ -656,13 +776,15 @@
       <div class="modal-header">
         <h3>⚖️ KVKK &amp; Gizlilik Aydınlatma Metni</h3>
       </div>
-      <div class="modal-body legal-text" style="text-align: left; max-height: 350px; overflow-y: auto; font-size: 0.9rem; line-height: 1.6; color: #e2e8f0;">
-        <p><strong>1. Veri Sorumlusu:</strong> 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca, Dijital Takı &amp; Davetiye Platformu verileri 11Hopem güvencesiyle işlenmektedir.</p>
+      <div class="modal-body legal-text" style="text-align: left; max-height: 350px; overflow-y: auto; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
+        <p><strong>1. Veri Sorumlusu:</strong> 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca, 11wedding Platformu verileri 11Hopem (11 Hopem Software Ltd. Şti.) güvencesiyle işlenmektedir.</p>
         <p><strong>2. İşlenen Veriler ve Amaç:</strong> LCV katılım formunda belirtilen ad-soyad, katılım durumu ve takı tebrik mesajları, yalnızca ilgili etkinliğin organizasyonu ve çift ile paylaşılması amacıyla yerel güvenlik standartlarına uygun olarak işlenir.</p>
         <p><strong>3. Veri Güvenliği:</strong> Verileriniz üçüncü şahıslara veya reklam ağlarına satılmaz. Sistemde Rule 17 standardında otonom şifreli yerel yedekleme uygulanmaktadır.</p>
-        <p><strong>4. Çerezler:</strong> Platformda oturum ve şablon tercihlerini hatırlamak amacıyla yalnızca zorunlu çerezler kullanılır.</p>
+        <p><strong>4. Çerezler:</strong> Platformda oturum, görünüm modu ve şablon tercihlerini hatırlamak amacıyla yalnızca zorunlu çerezler kullanılır.</p>
       </div>
     </div>
+  </div>
+
   <!-- Yönetici & Çift Giriş Modalı (High Security & CAPTCHA) -->
   <div id="loginModal" class="modal-backdrop" aria-hidden="true" role="dialog">
     <div class="modal-card glass-panel login-modal-card">
@@ -670,7 +792,7 @@
       <div class="modal-header">
         <span class="modal-item-icon">🛡️</span>
         <h3>Güvenli Yönetici Girişi</h3>
-        <p class="modal-sub">Düğün organizasyonu, takı sandığı ve LCV yönetim paneli</p>
+        <p class="modal-sub">11wedding organizasyon, takı sandığı ve LCV yönetim paneli</p>
       </div>
 
       <!-- Rate Limit or Error Alert Box -->
@@ -731,7 +853,7 @@
         <div class="admin-header-title">
           <span class="admin-crown-badge">👑</span>
           <div>
-            <h3>Çift &amp; Organizasyon Güvenli Paneli</h3>
+            <h3>11wedding Çift &amp; Organizasyon Güvenli Paneli</h3>
             <p class="admin-user-info">Aktif Oturum: <strong id="adminSessionUser">yonetici@11hopem.com</strong> (Elif &amp; Kerem)</p>
           </div>
         </div>

@@ -2,52 +2,23 @@
   <!-- Created by 11Hopem -->
   <!-- Copyright (c) 2026 11hopem. All rights reserved. -->
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1c0714"/>
-      <stop offset="50%" stop-color="#2a0d1d"/>
-      <stop offset="100%" stop-color="#0e020a"/>
+    <linearGradient id="bgGradFav" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f5eee3"/>
     </linearGradient>
-    <linearGradient id="goldLuxury" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#BF953F"/>
-      <stop offset="25%" stop-color="#FCF6BA"/>
-      <stop offset="50%" stop-color="#B38728"/>
-      <stop offset="75%" stop-color="#FBF5B7"/>
-      <stop offset="100%" stop-color="#AA771C"/>
+    <linearGradient id="goldFav" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B8860B"/>
+      <stop offset="30%" stop-color="#D4AF37"/>
+      <stop offset="70%" stop-color="#F3E5AB"/>
+      <stop offset="100%" stop-color="#996515"/>
     </linearGradient>
-    <linearGradient id="rubyRed" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#9B111E"/>
-      <stop offset="100%" stop-color="#5B0612"/>
-    </linearGradient>
-    <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="6" result="blur"/>
-      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-    </filter>
   </defs>
-
-  <!-- Outer Circular Base -->
-  <circle cx="256" cy="256" r="240" fill="url(#bgGrad)" stroke="url(#goldLuxury)" stroke-width="4"/>
-  <circle cx="256" cy="256" r="226" fill="none" stroke="#e6c374" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.7"/>
-
-  <!-- Elegant Invitation Envelope -->
-  <path d="M156 180 L356 180 L356 320 L156 320 Z" fill="#250918" stroke="url(#goldLuxury)" stroke-width="2.5" rx="8"/>
-  <path d="M156 180 L256 260 L356 180" fill="none" stroke="url(#goldLuxury)" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M156 320 L220 250" fill="none" stroke="url(#goldLuxury)" stroke-width="1.5" opacity="0.6"/>
-  <path d="M356 320 L292 250" fill="none" stroke="url(#goldLuxury)" stroke-width="1.5" opacity="0.6"/>
-
-  <!-- Intertwined Wedding Rings / Gold Coin -->
-  <!-- Left Ring -->
-  <circle cx="220" cy="235" r="46" fill="none" stroke="url(#goldLuxury)" stroke-width="8" filter="url(#goldGlow)"/>
-  <!-- Right Ring -->
-  <circle cx="292" cy="235" r="46" fill="none" stroke="url(#goldLuxury)" stroke-width="8" filter="url(#goldGlow)"/>
-
-  <!-- Center Diamond Sparkle -->
-  <polygon points="256,165 264,180 256,195 248,180" fill="#FCF6BA" filter="url(#goldGlow)"/>
-
-  <!-- Wax Seal / Gold Coin Medallion -->
-  <circle cx="256" cy="290" r="28" fill="url(#rubyRed)" stroke="url(#goldLuxury)" stroke-width="3" filter="url(#goldGlow)"/>
-  <text x="256" y="297" font-family="'Playfair Display', Georgia, serif" font-size="20" font-weight="bold" fill="#FCF6BA" text-anchor="middle">💍</text>
-
-  <!-- Branding Text -->
-  <text x="256" y="380" font-family="'Playfair Display', Georgia, serif" font-size="26" font-weight="700" fill="url(#goldLuxury)" text-anchor="middle" letter-spacing="4">DİJİTAL TAKI &amp; DAVETİYE</text>
-  <text x="256" y="408" font-family="'Inter', sans-serif" font-size="13" font-weight="600" fill="#e6c374" text-anchor="middle" letter-spacing="3">ONLINE MERASİM &amp; LCV SİSTEMİ</text>
+  <circle cx="256" cy="256" r="240" fill="url(#bgGradFav)" stroke="url(#goldFav)" stroke-width="12"/>
+  <!-- Intertwined Rings -->
+  <circle cx="215" cy="245" r="75" fill="none" stroke="url(#goldFav)" stroke-width="22"/>
+  <circle cx="297" cy="245" r="75" fill="none" stroke="url(#goldFav)" stroke-width="22"/>
+  <!-- Diamond Sparkle -->
+  <polygon points="256,120 274,155 256,190 238,155" fill="#D4AF37"/>
+  <!-- 11w Monogram text -->
+  <text x="256" y="400" font-family="'Cinzel', Georgia, serif" font-size="64" font-weight="800" fill="url(#goldFav)" text-anchor="middle" letter-spacing="4">11W</text>
 </svg>

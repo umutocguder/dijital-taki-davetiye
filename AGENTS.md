@@ -1,11 +1,11 @@
-# Dijital Takı & Davetiye — Proje Standartları ve Mimari Kuralları
+# 11wedding — Proje Standartları ve Mimari Kuralları
 
-Bu doküman, `dijital-taki-davetiye` projesinin mimarisini, teknoloji yığınını, derleme/çalıştırma komutlarını ve yapay zeka modelleri için bağlayıcı geliştirme kurallarını belirler.
+Bu doküman, `11wedding` (`dijital-taki-davetiye`) projesinin mimarisini, teknoloji yığınını, derleme/çalıştırma komutlarını ve yapay zeka modelleri için bağlayıcı geliştirme kurallarını belirler.
 
 ---
 
 ## 1. Proje Özeti ve Amacı
-- **Proje Adı**: Dijital Takı & Davetiye Platformu (`dijital-taki-davetiye`)
+- **Proje Adı**: 11wedding — Yeni Nesil Lüks Dijital Takı & İnteraktif Davetiye Platformu (`dijital-taki-davetiye`)
 - **Amaç**: Düğün, nişan, kına ve sünnet gibi özel etkinlikler için:
   1. **Online Takı Merasimi**: Fiziksel düğüne gelemeyen veya nakit taşımak istemeyen davetliler için sanal takı sandığı (Gram, Çeyrek, Yarım, Tam Altın, Bilezik ve FAST/IBAN/Kart ile hediye gönderme).
   2. **İnteraktif Davetiye Tasarımcısı**: Canlı şablon seçimi, altın varaklı/kadife zeminler, balmumu mühür açılışı animasyonu ve etkinlik detayları.

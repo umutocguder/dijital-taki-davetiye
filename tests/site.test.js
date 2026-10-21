@@ -133,4 +133,11 @@ describe('Site DOM, Branding, SEO & Legal Compliance Tests', () => {
     // CSP meta tag
     assert.ok(indexHtml.includes('http-equiv="Content-Security-Policy"'), 'CSP meta tag must exist in HTML head');
   });
+
+  it('should satisfy 11wedding modern branding, theme toggle and luxury sections', () => {
+    assert.ok(indexHtml.includes('11wedding'), '11wedding brand name must be present in HTML');
+    assert.ok(indexHtml.includes('id="themeToggleBtn"'), 'Theme switcher toggle button must exist');
+    assert.ok(indexHtml.includes('id="features-section"'), 'Why 11wedding features section must exist');
+    assert.ok(indexHtml.includes('Mutlu Çiftlerimiz'), 'Testimonials section must exist');
+  });
 });
