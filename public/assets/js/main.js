@@ -922,10 +922,10 @@ function initSecurityAuthSystem() {
     adminExportBackupBtn.addEventListener('click', () => {
       const backupPayload = {
         metadata: {
-          project: 'dijital-taki-davetiye',
+          project: '11wedding',
           exportedAt: new Date().toISOString(),
           organizer: 'Elif & Kerem',
-          version: '1.0.0-enterprise-sec'
+          version: '1.2.0-enterprise-sec'
         },
         takiGifts: giftsList,
         rsvps: rsvpsList,
@@ -937,7 +937,7 @@ function initSecurityAuthSystem() {
       const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(backupPayload, null, 2));
       const downloadAnchor = document.createElement('a');
       downloadAnchor.setAttribute('href', dataStr);
-      downloadAnchor.setAttribute('download', `dijital_taki_guvenli_yedek_${Date.now()}.json`);
+      downloadAnchor.setAttribute('download', `11wedding_guvenli_yedek_${Date.now()}.json`);
       document.body.appendChild(downloadAnchor);
       downloadAnchor.click();
       downloadAnchor.remove();
@@ -1028,8 +1028,58 @@ function initSecurityAuthSystem() {
   }
 }
 
+// --- 12. Theme Switcher & Mobile Menu Controller ---
+function initThemeAndMobileNav() {
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
+  const savedTheme = localStorage.getItem('11wedding_theme') || 'light';
+
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      if (themeToggleBtn) {
+        themeToggleBtn.textContent = '☀️';
+        themeToggleBtn.setAttribute('title', 'Aydınlık İncil Moduna Geç');
+      }
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      if (themeToggleBtn) {
+        themeToggleBtn.textContent = '🌓';
+        themeToggleBtn.setAttribute('title', 'Gece Zarafeti Moduna Geç');
+      }
+    }
+  }
+
+  applyTheme(savedTheme);
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const nextTheme = isDark ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      localStorage.setItem('11wedding_theme', nextTheme);
+      playAudioChime(nextTheme === 'dark' ? 440 : 880, 0.2);
+    });
+  }
+
+  // Mobile nav toggle
+  const mobileToggle = document.getElementById('mobileNavToggle');
+  const navMenu = document.getElementById('navMenu');
+  if (mobileToggle && navMenu) {
+    mobileToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    navMenu.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+      });
+    });
+  }
+}
+
 // --- Init on DOM Load ---
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeAndMobileNav();
   initPersonalizedGuest();
   renderTakiCatalog();
   updateTakiStatsDisplay();

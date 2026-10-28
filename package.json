@@ -1,7 +1,7 @@
 {
   "name": "dijital-taki-davetiye",
-  "version": "1.1.2",
-  "description": "Online Takı Merasimi, İnteraktif Davetiye Tasarımı & Kişiselleştirilmiş LCV (RSVP) Platformu",
+  "version": "1.2.0",
+  "description": "11wedding — Online Takı Merasimi, İnteraktif Davetiye Tasarımı & Kişiselleştirilmiş LCV (RSVP) Platformu",
   "main": "src/invitationData.js",
   "type": "module",
   "scripts": {
@@ -15,6 +15,7 @@
     "start": "npx serve -l 3000 ."
   },
   "keywords": [
+    "11wedding",
     "dijital-taki",
     "taki-sandigi",
     "online-davetiye",
@@ -23,7 +24,7 @@
     "dugun-davetiyesi",
     "11hopem"
   ],
-  "author": "11hopem <umutocgdr@gmail.com>",
+  "author": "11Hopem <umutocgdr@gmail.com>",
   "license": "Proprietary",
   "homepage": "https://dijital-taki-davetiye.vercel.app"
 }

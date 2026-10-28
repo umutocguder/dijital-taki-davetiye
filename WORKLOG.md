@@ -113,6 +113,28 @@ Kullanıcının "online takı takılabilen bir web sitesi yapar mısın aynı an
   - GitHub Actions: All jobs passed.
   - Canlı Ortam: `https://dijital-taki-davetiye.vercel.app`
 
+---
+
+### [2026-10-21 09:45] - 11wedding Marka Dönüşümü ve Aydınlık Lüks (Luminous Pearl & Champagne Gold) Tasarım Revizyonu (v1.2.0)
+- **Görev ve Amaç**: Kullanıcının "11wedding olsun bunun adı komple değiştir daha modern web sitelerine geçiş yap lütfen müşteri olarak görünce içim açılsın istyiyorum" talimatı doğrultusunda platformun adı baştan aşağı **11wedding** olarak yenilendi. Kullanıcıyı boğan koyu/ağır temadan kurtularak ferah, ışıltılı, iç açıcı ve modern lüks bir dünya standartlarında düğün platformuna dönüştürüldü.
+- **Teknik Kararlar & Tasarım Sistemi**:
+  1. **Marka & Kimlik**:
+     - Yeni `11wedding` inci beyazı ve şampanya altını dairesel monogram logosu (`assets/logo.svg`, `public/favicon.svg`).
+     - Marka adı tüm başlıklarda, OpenGraph, Twitter Cards, Schema.org ve arayüzde `11wedding` olarak güncellendi.
+  2. **Aydınlık & İç Açıcı Tasarım Sistemi (Luminous Pearl & Champagne Gold)**:
+     - Varsayılan palet ferah inci beyazı (`#faf7f2`), yumuşak şampanya gradyanları (`#f5efe6`), sıcak alabaster kartlar ve gül kuvars aksanlarına geçirildi.
+     - Gece kullanımı veya zevke bağlı koyu ton isteyenler için modern **Midnight Luxe** koyu tema desteği ve tek tıkla geçiş sağlayan `#themeToggleBtn` eklendi; tercih `localStorage` üzerinde saklandı.
+     - Modern Bento Grid mimarisi ile "Neden 11wedding?" bölümü (`#features-section`) ve "Mutlu Çiftlerimiz" referans vitrini eklendi.
+     - Hero alanı şık güven rozetleri (`⚡ Anında FAST & Havale`, `🔒 256-Bit SSL`, `💎 %100 Otonom Yedekli`) ve modern interaktif sayaçlarla zenginleştirildi.
+  3. **Mevcut Özelliklerin & Testlerin Korunması**:
+     - Tüm test ID'leri (`#envelopeWrapper`, `#waxSealBtn`, `#taki-section`, `#takiModal`, `#rsvp-section`, `#rsvpForm`, `#designer-section`, `#loginModal`, `#loginCaptchaCanvas`, `#adminDashboardModal`, honeypotlar) eksiksiz korundu.
+     - Otomatik test sayısı 54'e çıkarıldı ve %100 başarı sağlandı.
+- **Doğrulama**:
+  - `npm test`: 54/54 test passed (%100).
+  - `npm run lint`: 0 hata, %100 temiz.
+  - Otonom Yedek: `taki_latest_backup.json` ve `taki_checksums.json` güncellendi.
+
+
 
 
 
