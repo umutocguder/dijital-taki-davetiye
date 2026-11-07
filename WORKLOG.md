@@ -48,7 +48,7 @@ Kullanıcının "online takı takılabilen bir web sitesi yapar mısın aynı an
 - **Zorunlu Kod Linting (Madde 20)**: `scripts/lintCheck.js` ile 12 dosya statik analizi ve sözdizimi denetlendi; 0 hata ile %100 temiz onaylandı.
 - **Üst Düzey Güvenlik (Madde 11 & 14)**: Sıkı CSP (`connect-src` Firebase & Google Analytics izni ile), HSTS, X-Content-Type-Options nosniff, X-Frame-Options DENY devreye alındı.
 - **GitHub**: Özel repo [`umutocguder/dijital-taki-davetiye`](https://github.com/umutocguder/dijital-taki-davetiye) güncellendi.
-- **Vercel Canlı Dağıtımı**: [`https://dijital-taki-davetiye.vercel.app`](https://dijital-taki-davetiye.vercel.app) üzerinden HTTP/2 200 OK ile güncel sürüm yayında.
+- **Vercel Canlı Dağıtımı**: [`https://davetiye.11hopem.com`](https://davetiye.11hopem.com) üzerinden HTTP/2 200 OK ile güncel sürüm yayında.
 - **Trello**: Kart `Yayında` listesinde güncel teknik not ile takipte.
 
 ---
@@ -111,7 +111,7 @@ Kullanıcının "online takı takılabilen bir web sitesi yapar mısın aynı an
 - **Doğrulama**:
   - Testler: 53/53 passed (%100).
   - GitHub Actions: All jobs passed.
-  - Canlı Ortam: `https://dijital-taki-davetiye.vercel.app`
+  - Canlı Ortam: `https://davetiye.11hopem.com`
 
 ---
 

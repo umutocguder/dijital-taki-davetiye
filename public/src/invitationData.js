@@ -235,7 +235,7 @@ export function calculateRsvpStats(rsvps = INITIAL_RSVPS) {
 }
 
 export function generatePersonalizedInviteUrl(baseUrl, guestName, guestCount = 1) {
-  const cleanBase = baseUrl ? baseUrl.replace(/\/+$/, '') : 'https://dijital-taki-davetiye.vercel.app';
+  const cleanBase = baseUrl ? baseUrl.replace(/\/+$/, '') : 'https://davetiye.11hopem.com';
   if (!guestName) return cleanBase;
   const countParam = guestCount > 1 ? `&guests=${encodeURIComponent(guestCount)}` : '';
   return `${cleanBase}/?guest=${encodeURIComponent(guestName.trim())}${countParam}`;

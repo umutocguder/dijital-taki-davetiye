@@ -75,7 +75,7 @@ describe('Gold Catalog & Invitation Data Tests', () => {
   });
 
   it('should generate personalized invitation URLs with proper encoding', () => {
-    const baseUrl = 'https://dijital-taki-davetiye.vercel.app';
+    const baseUrl = 'https://davetiye.11hopem.com';
     const guestName = 'Ayse & Mehmet Celik';
     const url = generatePersonalizedInviteUrl(baseUrl, guestName, 2);
 
