@@ -11,7 +11,7 @@ Bu doküman, `11wedding` (`dijital-taki-davetiye`) projesinin mimarisini, teknol
   2. **İnteraktif Davetiye Tasarımcısı**: Canlı şablon seçimi, altın varaklı/kadife zeminler, balmumu mühür açılışı animasyonu ve etkinlik detayları.
   3. **LCV / Katılım Durumu Takibi**: "Katılıyor musunuz?" anketi, kişi sayısı, çocuk sayısı ve menü tercihleri ile gerçek zamanlı LCV yönetimi.
   4. **Kişiye Özel Davetiye & WhatsApp Paylaşımı**: Misafir adına özel oluşturulmuş benzersiz bağlantılar ve tek tıkla mesaj şablonu.
-- **Canlı Dağıtım**: Vercel (`https://dijital-taki-davetiye.vercel.app`)
+- **Canlı Dağıtım**: Vercel (`https://davetiye.11hopem.com`)
 - **Telif & Mülkiyet**: 11Hopem Proprietary License.
 
 ---

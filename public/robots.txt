@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dijital-taki-davetiye.vercel.app/sitemap.xml
+Sitemap: https://davetiye.11hopem.com/sitemap.xml

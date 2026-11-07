@@ -2,7 +2,7 @@
 
 Düğün, nişan ve özel kutlamalar için ferah, iç açıcı ve modern lüks deneyim: Luminous Pearl & Champagne Gold tasarım sistemi, interaktif davetiye tasarımı, online takı sandığı ve akıllı LCV yönetimi.
 
-**Canlı Dağıtım**: [https://dijital-taki-davetiye.vercel.app](https://dijital-taki-davetiye.vercel.app)  
+**Canlı Dağıtım**: [https://davetiye.11hopem.com](https://davetiye.11hopem.com)  
 **Trello Panosu**: [https://trello.com/b/wbCzKcZP/dijital-tak%C4%B1-davetiye](https://trello.com/b/wbCzKcZP/dijital-tak%C4%B1-davetiye)
 
 ---
