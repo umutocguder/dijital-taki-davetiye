@@ -34,3 +34,11 @@ id_ed25519*
 
 # graphify generated knowledge graph
 graphify-out/
+
+# Internal AI agent docs: kept local, never pushed or published
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+WORKLOG.md
+.cursorrules
+.clinerules
