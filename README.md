@@ -70,4 +70,3 @@ npm run build
 
 Created by **11Hopem**  
 Telif Hakkı (c) 2026 11hopem. Tüm hakları saklıdır.  
-İletişim: [umutocgdr@gmail.com](mailto:umutocgdr@gmail.com)
