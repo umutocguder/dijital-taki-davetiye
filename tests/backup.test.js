@@ -29,7 +29,7 @@ describe('Rule 17 Autonomous Backup Engine Tests', () => {
     const content = JSON.parse(fs.readFileSync(result.snapshotFile, 'utf-8'));
     assert.strictEqual(content.metadata.project, 'dijital-taki-davetiye');
     assert.strictEqual(content.metadata.standard, 'Rule 17 Autonomous Backup Standard');
-    assert.strictEqual(content.metadata.author, '11hopem <umutocgdr@gmail.com>');
+    assert.strictEqual(content.metadata.author, '11hopem');
     assert.ok(Array.isArray(content.data.takilar), 'Gifts array must be present');
     assert.ok(Array.isArray(content.data.rsvpList), 'RSVP list array must be present');
     assert.ok(content.data.stats, 'Gifts stats must be present');

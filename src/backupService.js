@@ -1,6 +1,5 @@
 /**
  * Created by 11Hopem
- * Contact: umutocgdr@gmail.com
  *
  * Copyright (c) 2026 11hopem. All rights reserved.
  * Licensed under proprietary software license terms.
@@ -49,7 +48,7 @@ export function createTakiBackup(customEvent = null, customGifts = null, customR
     metadata: {
       project: 'dijital-taki-davetiye',
       standard: 'Rule 17 Autonomous Backup Standard',
-      author: '11hopem <umutocgdr@gmail.com>',
+      author: '11hopem',
       backupId: `taki-backup-${Date.now()}`
     },
     data: {
