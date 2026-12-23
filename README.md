@@ -37,10 +37,10 @@ Düğün, nişan ve özel kutlamalar için ferah, iç açıcı ve modern lüks d
    - Görsel Canvas Distortion CAPTCHA, Brute-Force hız sınırlama, Anti-Bot Honeypot tuzakları.
    - HMAC-SHA256 imzalı oturum tokenları, token kara liste iptali ve detaylı denetim günlüğü.
 
-7. **Otonom Veri Yedekleme (Madde 17)**:
+7. **Otonom Veri Yedekleme**:
    - `prebuild` ve `pretest` kancalarıyla SHA-256 bütünlük loglu otonom yedekleme.
 
-8. **%100 Otomatik Test Kapsamı**:
+8. **Otomatik testler**:
    - Node.js yerel test koşucusuyla 54/54 (%100) test başarısı.
 
 ---
@@ -69,4 +69,4 @@ npm run build
 ## ⚖️ Telif Hakkı ve Yasal Lisans
 
 Created by **11Hopem**  
-Telif Hakkı (c) 2026 11hopem. Tüm hakları saklıdır.  
+Telif Hakkı (c) 2026 11hopem. Tüm hakları saklıdır.
