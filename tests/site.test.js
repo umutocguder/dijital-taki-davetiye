@@ -93,17 +93,13 @@ describe('Site DOM, Branding, SEO & Legal Compliance Tests', () => {
     assert.ok(indexHtml.includes('id="whatsappShareBtn"'), 'WhatsApp direct share button must exist');
   });
 
-  it('should have web standards files (robots.txt, sitemap.xml, vercel.json)', () => {
+  it('should have web standards files (robots.txt, sitemap.xml, _headers)', () => {
     assert.ok(fs.existsSync(path.join(rootDir, 'robots.txt')), 'robots.txt must exist');
     assert.ok(fs.existsSync(path.join(rootDir, 'sitemap.xml')), 'sitemap.xml must exist');
-    assert.ok(fs.existsSync(path.join(rootDir, 'vercel.json')), 'vercel.json must exist');
 
-    const vercelConfig = JSON.parse(fs.readFileSync(path.join(rootDir, 'vercel.json'), 'utf-8'));
-    assert.strictEqual(vercelConfig.name, 'dijital-taki-davetiye');
-    assert.ok(vercelConfig.headers.length > 0, 'Security headers must be present');
-    const headerKeys = vercelConfig.headers[0].headers.map(h => h.key);
-    assert.ok(headerKeys.includes('Content-Security-Policy'), 'CSP header must be present in vercel.json');
-    assert.ok(headerKeys.includes('Strict-Transport-Security'), 'HSTS header must be present in vercel.json');
+    const headers = fs.readFileSync(path.join(rootDir, '_headers'), 'utf-8');
+    assert.ok(headers.includes('Content-Security-Policy:'), 'CSP header must be present in _headers');
+    assert.ok(headers.includes('Strict-Transport-Security:'), 'HSTS header must be present in _headers');
   });
 
   it('should feature enterprise security, login modal, visual CAPTCHA, honeypots and CSP headers', () => {
