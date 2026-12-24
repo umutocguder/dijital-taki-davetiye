@@ -1,4 +1,4 @@
-# 11wedding 💍✨ — Yeni Nesil Lüks Dijital Düğün & Davetiye Platformu
+# 11Vows 💍✨ — Yeni Nesil Lüks Dijital Düğün & Davetiye Platformu
 
 Düğün, nişan ve özel kutlamalar için ferah, iç açıcı ve modern lüks deneyim: Luminous Pearl & Champagne Gold tasarım sistemi, interaktif davetiye tasarımı, online takı sandığı ve akıllı LCV yönetimi.
 
@@ -12,7 +12,7 @@ Düğün, nişan ve özel kutlamalar için ferah, iç açıcı ve modern lüks d
 1. **Aydınlık & Lüks Tasarım Dili (Luminous Pearl & Champagne Gold)**:
    - Ziyaretçilerin içini açan ferah inci beyazı, şampanya altını ve gül kuvars tonlarında sofistike palet.
    - Gece modu tercihi için tek tıkla **Midnight Luxe** koyu tema geçişi (`#themeToggleBtn`).
-   - Bento grid mimarisiyle sunulan "Neden 11wedding?" özellikleri ve mutlu çift deneyimleri.
+   - Bento grid mimarisiyle sunulan "Neden 11Vows?" özellikleri ve mutlu çift deneyimleri.
 
 2. **Online Takı Merasimi (Dijital Takı Sandığı)**:
    - Gram, Çeyrek, Yarım, Tam Altın, 22 Ayar Burma Bilezik ve FAST / IBAN / Özel Tutar ile takı takma.
