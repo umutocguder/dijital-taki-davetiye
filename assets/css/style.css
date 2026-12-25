@@ -2427,3 +2427,10 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* 11Hopem logo in the footer, one drawing per theme */
+.hopem-on-dark, .hopem-on-light { vertical-align: middle; margin-left: .35em; }
+.hopem-on-light { display: inline-block; }
+.hopem-on-dark { display: none; }
+[data-theme="dark"] .hopem-on-light { display: none; }
+[data-theme="dark"] .hopem-on-dark { display: inline-block; }
