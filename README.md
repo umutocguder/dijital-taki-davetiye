@@ -68,5 +68,6 @@ npm run build
 
 ## ⚖️ Telif Hakkı ve Yasal Lisans
 
-Created by **11Hopem**  
+<a href="https://11hopem.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/11hopem-on-dark.svg"><img src="assets/11hopem-on-light.svg" alt="Created by 11Hopem" width="194"></picture></a>
+
 Telif Hakkı (c) 2026 11hopem. Tüm hakları saklıdır.  
